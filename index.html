@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>于滔｜计算机硕士 · AI / 后端 / 测开 / 游戏原型作品集</title>
-  <meta name="description" content="于滔，28 届计算机科学与技术硕士在读。通用交互简历与作品集，支持一键查看 AI 应用开发、后端与 C++、测试开发、游戏策划与原型四个方向的匹配速览弹窗、深度案例图与实机截图。">
+  <title>于滔｜计算机硕士 · 个人简历与工程作品集</title>
+  <meta name="description" content="于滔，28 届计算机科学与技术硕士在读。完整展示 LLM 路径规划、Spring Boot 推荐系统、《铲铲残局》双端求解器及晶晨半导体、新石器慧通、软通动力实习经历；支持点击四个求职意向查看岗位匹配速览弹窗。">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
@@ -19,11 +19,11 @@
         <span>于滔</span>
       </a>
       <nav class="nav-links" aria-label="页面导航">
-        <a href="#projects">作品</a>
+        <a href="#projects">项目</a>
+        <a href="#internships">实习</a>
         <a href="#metrics">量化</a>
-        <a href="#timeline">经历</a>
         <a href="#skills">技能</a>
-        <a href="#gaming">游戏</a>
+        <a href="#education">教育</a>
         <a href="#contact">联系</a>
       </nav>
       <div class="nav-actions">
@@ -49,10 +49,10 @@
           <div class="hero-content">
             <h1 id="hero-name" class="hero-name">于滔</h1>
             <p class="hero-tagline">28 届计算机科学与技术硕士在读</p>
-            <p class="hero-summary">习惯先把问题测清楚再做工程改造：在大模型评测、软硬件程控自动化、后端性能调优与自走棋双端原型中，用可复现的数据与验证工具把系统稳住。</p>
+            <p class="hero-summary">习惯先把问题测清楚再做工程改造：在大模型评测、软硬件程控自动化、后端性能调优与双端状态机验证中，用可复现的数据与自动化测试稳住系统。</p>
 
             <div class="intent-block">
-              <p class="intent-heading">求职意向（点击任意方向查看岗位匹配速览）</p>
+              <p class="intent-heading">求职意向（点击弹出岗位匹配速览）</p>
               <div id="intent-chips" class="intent-chips" role="group" aria-label="四个求职意向，点击弹出岗位匹配速览">
                 <button class="intent-chip" type="button" data-intent="ai" data-tone="accent">AI 应用开发</button>
                 <button class="intent-chip" type="button" data-intent="backend" data-tone="teal">后端与 C++</button>
@@ -68,40 +68,33 @@
             </div>
 
             <div class="hero-cta-row">
-              <a class="btn btn--primary" href="#projects">浏览核心作品</a>
+              <a class="btn btn--primary" href="#projects">浏览核心项目</a>
+              <a class="btn" href="#internships">查看实习经历</a>
               <button id="btn-copy-email-hero" class="btn" type="button">复制联系邮箱</button>
-              <a class="btn" href="https://gitee.com/wanyi-ship/turn-based-strategy-mini-games" target="_blank" rel="noopener noreferrer">Gitee 仓库</a>
             </div>
           </div>
 
-          <div class="hero-visual">
-            <button id="hero-showcase-btn" class="showcase-frame" type="button" aria-label="放大查看《铲铲残局》实机棋盘截图">
-              <img class="showcase-img" src="assets/chancan-board.jpg" alt="《铲铲残局》5×6 战术布阵棋盘实机界面截图" width="1280" height="800">
-              <span class="showcase-caption">
-                <span class="showcase-title">《铲铲残局》5×6 战术残局原型（实机）</span>
-                <span class="showcase-hint" id="hero-showcase-hint">点击放大预览</span>
-              </span>
-            </button>
-          </div>
-        </div>
-
-        <div id="hero-metrics" class="hero-metrics" aria-label="核心量化成果">
-          <div class="metric-tile">
-            <div class="metric-val">75,240<span class="metric-unit">局面</span></div>
-            <div class="metric-label">双端战斗日志逐事件零偏差</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-val">2,992<span class="metric-unit">项</span></div>
-            <div class="metric-label">LLM 路径规划自动化与快照测试</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-val">20→3<span class="metric-unit">分钟</span></div>
-            <div class="metric-label">示波器程控单块面板耗时</div>
-          </div>
-          <div class="metric-tile">
-            <div class="metric-val">389<span class="metric-unit">题</span></div>
-            <div class="metric-label">LeetCode 189 + AcWing 200</div>
-          </div>
+          <aside id="hero-kpi-panel" class="hero-kpi-panel" aria-label="核心工程成果概览">
+            <div class="hero-kpi-grid">
+              <div class="hero-kpi-item">
+                <div class="metric-val">2,992<span class="metric-unit">项</span></div>
+                <div class="metric-label">LLM 路径规划自动化与快照测试</div>
+              </div>
+              <div class="hero-kpi-item">
+                <div class="metric-val">20→3<span class="metric-unit">分钟</span></div>
+                <div class="metric-label">示波器程控单块面板耗时（偏差 &lt; 8%）</div>
+              </div>
+              <div class="hero-kpi-item">
+                <div class="metric-val">75,240<span class="metric-unit">局面</span></div>
+                <div class="metric-label">Python/JS 双端逐事件差分零偏差</div>
+              </div>
+              <div class="hero-kpi-item">
+                <div class="metric-val">389<span class="metric-unit">题</span></div>
+                <div class="metric-label">LeetCode 189 + AcWing 200 · 省银省一</div>
+              </div>
+            </div>
+            <p class="hero-kpi-foot">3 个核心工程项目、3 段企业实习完整呈现在正文，无需逐个点开即可通读。</p>
+          </aside>
         </div>
       </div>
     </section>
@@ -109,68 +102,57 @@
     <section id="projects" class="section section--alt" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2 id="projects-heading" class="section-title">核心作品与项目</h2>
-          </div>
-          <p class="section-desc">点击任意卡片的「查看深度案例」，弹出完整系统架构图、量化拆解与实机截图切换。</p>
+          <h2 id="projects-heading" class="section-title">核心项目经历</h2>
+          <p class="section-desc">完整技术要点直接展开阅读，右侧配紧凑架构图或实机缩略图，可弹窗放大查看细节。</p>
         </div>
-        <div id="project-grid" class="project-grid"></div>
+        <div id="project-list" class="project-list"></div>
       </div>
     </section>
 
-    <section id="metrics" class="section" aria-labelledby="metrics-heading">
+    <section id="internships" class="section" aria-labelledby="internships-heading">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2 id="metrics-heading" class="section-title">关键工程量化看板</h2>
-          </div>
-          <p class="section-desc">所有图表均来自简历已公开的实测数据，坐标起点诚实标注，随浅/深色主题自动适配。</p>
+          <h2 id="internships-heading" class="section-title">实习经历</h2>
+          <p class="section-desc">覆盖软硬件程控自动化测试、Android/Linux 显示层调试、自动驾驶点云质检与 SQL 性能调优。</p>
+        </div>
+        <div id="internship-list" class="internship-list"></div>
+      </div>
+    </section>
+
+    <section id="metrics" class="section section--alt" aria-labelledby="metrics-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="metrics-heading" class="section-title">关键工程量化看板</h2>
+          <p class="section-desc">所有图表均来自简历公开实测数据，坐标起点诚实标注，随浅/深色主题自动适配。</p>
         </div>
         <div id="viz-grid" class="viz-grid"></div>
-      </div>
-    </section>
-
-    <section id="timeline" class="section section--alt" aria-labelledby="timeline-heading">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 id="timeline-heading" class="section-title">实习与教育时间轴</h2>
-          </div>
-          <div class="filter-pills" role="group" aria-label="筛选时间轴类型">
-            <button class="filter-pill" type="button" data-timeline-filter="all" aria-pressed="true">全部</button>
-            <button class="filter-pill" type="button" data-timeline-filter="internship" aria-pressed="false">实习经历</button>
-            <button class="filter-pill" type="button" data-timeline-filter="education" aria-pressed="false">教育与校园</button>
-          </div>
-        </div>
-        <div id="timeline-list" class="timeline"></div>
       </div>
     </section>
 
     <section id="skills" class="section" aria-labelledby="skills-heading">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2 id="skills-heading" class="section-title">技术栈与证据链</h2>
-          </div>
-          <p class="section-desc">每组能力均挂接真实项目或实习佐证，点击右侧胶囊可直接弹出对应案例详情。</p>
+          <h2 id="skills-heading" class="section-title">专业技能与证据链</h2>
+          <p class="section-desc">每组能力均挂接真实项目或实习佐证，点击右下角按钮可直接弹出对应复盘与图表。</p>
         </div>
         <div id="skills-grid" class="skills-grid"></div>
       </div>
     </section>
 
-    <section id="gaming" class="section section--alt" aria-labelledby="gaming-heading">
+    <section id="education" class="section section--alt" aria-labelledby="education-heading">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2 id="gaming-heading" class="section-title">游戏履历与机制拆解</h2>
-          </div>
-          <p class="section-desc">涵盖沙盒生存、MOBA、自走棋与轻竞技品类，习惯从关卡结构、敌人 AI 与动线角度复盘。</p>
+          <h2 id="education-heading" class="section-title">教育与校园经历</h2>
+          <p class="section-desc">本科与硕士均为计算机科学与技术专业，附竞赛获奖与学生社团组织经历。</p>
         </div>
-        <div id="gaming-panel" class="gaming-panel"></div>
-        <div id="gaming-badges" class="gaming-badges"></div>
-        <details id="gaming-details" class="gaming-details">
-          <summary>展开其他 15+ 款涉猎游戏与偏好拆解</summary>
-          <div id="gaming-details-body" class="gaming-details-body"></div>
+        <div id="education-grid" class="education-grid"></div>
+
+        <details id="gaming" class="gaming-collapsible">
+          <summary class="gaming-collapsible-summary">
+            <span class="gaming-collapsible-title">游戏履历与机制拆解（泰拉瑞亚 900+h / 饥荒 800+h / 王者巅峰 1800+ 等）</span>
+            <span class="gaming-collapsible-hint">面向游戏岗位点击展开</span>
+          </summary>
+          <div id="gaming-content" class="gaming-collapsible-body"></div>
         </details>
       </div>
     </section>
@@ -202,7 +184,7 @@
       </div>
 
       <div class="footer-base">
-        <span>于滔 个人交互简历与作品集</span>
+        <span>于滔 个人简历与工程作品集</span>
         <span>纯静态构建（零外链字体与框架），支持浅/深色切换与 A4 打印</span>
       </div>
     </div>

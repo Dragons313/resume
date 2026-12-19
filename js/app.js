@@ -19,18 +19,15 @@
     intentBannerOpen: document.getElementById("intent-banner-open"),
     intentBannerClose: document.getElementById("intent-banner-close"),
     intentChips: Array.from(document.querySelectorAll("[data-intent]")),
-    heroShowcaseBtn: document.getElementById("hero-showcase-btn"),
-    heroShowcaseHint: document.getElementById("hero-showcase-hint"),
     copyEmailHero: document.getElementById("btn-copy-email-hero"),
     copyEmailFooter: document.getElementById("btn-copy-email-footer"),
-    projectGrid: document.getElementById("project-grid"),
+    projectList: document.getElementById("project-list"),
+    internshipList: document.getElementById("internship-list"),
     vizGrid: document.getElementById("viz-grid"),
-    timelineList: document.getElementById("timeline-list"),
-    timelineFilters: Array.from(document.querySelectorAll("[data-timeline-filter]")),
     skillsGrid: document.getElementById("skills-grid"),
-    gamingPanel: document.getElementById("gaming-panel"),
-    gamingBadges: document.getElementById("gaming-badges"),
-    gamingDetailsBody: document.getElementById("gaming-details-body"),
+    educationGrid: document.getElementById("education-grid"),
+    gamingDetails: document.getElementById("gaming"),
+    gamingContent: document.getElementById("gaming-content"),
     footerIntentList: document.getElementById("footer-intent-list"),
     modalRoot: document.getElementById("modal-root"),
     modalBackdrop: document.getElementById("modal-backdrop"),
@@ -67,7 +64,7 @@
         return raw;
       }
     } catch (_err) {
-      // Ignore URL parsing issues on restricted origins
+      // Ignore URL parsing issues
     }
     return "";
   }
@@ -120,7 +117,7 @@
     return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
 
-  /* Theme management (default light, persisted dark option) */
+  /* Theme management */
   function applyTheme(theme) {
     const resolved = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", resolved);
@@ -132,7 +129,7 @@
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, resolved);
     } catch (_err) {
-      // Ignore storage quota / privacy mode errors
+      // Ignore storage errors
     }
   }
 
@@ -147,7 +144,7 @@
     applyTheme(saved);
   }
 
-  /* Native <progress> scroll indicator */
+  /* Scroll progress bar */
   function initScrollProgress() {
     if (!els.progress) return;
     let ticking = false;
@@ -168,11 +165,13 @@
     update();
   }
 
-  /* Scroll + temporary highlight pulse */
+  /* Jump and pulse highlight (auto-opens collapsed gaming drawer when targeted) */
   function jumpAndHighlight(domId) {
     const target = document.getElementById(domId);
     if (!target) return;
-    target.hidden = false;
+    if (target.tagName === "DETAILS") {
+      target.open = true;
+    }
     target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
     target.classList.remove("is-highlighted");
     window.requestAnimationFrame(function () {
@@ -184,14 +183,13 @@
   }
 
   /* Lightbox */
-  function openLightbox(src, caption, trigger) {
+  function openLightbox(src, caption) {
     if (!els.lightboxRoot || !els.lightboxImg) return;
     els.lightboxImg.src = src;
     els.lightboxImg.alt = caption || "实机截图预览";
     if (els.lightboxCaption) els.lightboxCaption.textContent = caption || "";
     els.lightboxRoot.hidden = false;
     document.body.classList.add("modal-open");
-    if (trigger) els.lightboxRoot.dataset.returnTo = "true";
     if (els.lightboxClose) els.lightboxClose.focus();
   }
 
@@ -239,7 +237,7 @@
     return null;
   }
 
-  /* Intent Match Modal (triggered by 4 Hero chips or footer links) */
+  /* Intent Match Modal */
   function openIntentModal(intentKey, triggerEl) {
     const intent = data.intents[intentKey];
     if (!intent) return;
@@ -255,18 +253,14 @@
     const metricsGrid = createEl("div", "modal-metrics");
     intent.highlights.forEach(function (h) {
       const box = createEl("div", "modal-metric-box");
-      const val = createEl("div", "modal-metric-val", h.value + (h.unit ? " " + h.unit : ""));
-      box.appendChild(val);
+      box.appendChild(createEl("div", "modal-metric-val", h.value + (h.unit ? " " + h.unit : "")));
       box.appendChild(createEl("div", "modal-metric-label", h.label));
       metricsGrid.appendChild(box);
     });
     nodes.push(metricsGrid);
 
-    const skillNote = createEl("p", "modal-summary", "重点技术栈：" + intent.skillFocus);
-    nodes.push(skillNote);
-
-    const recHeading = createEl("p", "intent-heading", "推荐优先查看（点击关闭弹窗并定位高亮）");
-    nodes.push(recHeading);
+    nodes.push(createEl("p", "modal-summary", "重点技术栈：" + intent.skillFocus));
+    nodes.push(createEl("p", "intent-heading", "推荐优先定位（点击关闭弹窗并高亮对应段落）"));
 
     const recWrap = createEl("div", "modal-recs");
     intent.recommendedIds.forEach(function (rec) {
@@ -276,11 +270,7 @@
       btn.appendChild(createEl("span", "modal-rec-tag", rec.tag));
       btn.addEventListener("click", function () {
         closeModal();
-        if (rec.id === "gaming") {
-          jumpAndHighlight("gaming");
-        } else {
-          jumpAndHighlight(rec.id);
-        }
+        jumpAndHighlight(rec.id);
       });
       recWrap.appendChild(btn);
     });
@@ -298,7 +288,7 @@
 
     if (intent.recommendedIds[0] && intent.recommendedIds[0].caseId) {
       const firstCaseId = intent.recommendedIds[0].caseId;
-      const caseBtn = createEl("button", "btn", "直接查看首选案例");
+      const caseBtn = createEl("button", "btn", "查看首选图表与复盘");
       caseBtn.type = "button";
       caseBtn.appendChild(charts.buildIcon("arrowRight"));
       caseBtn.addEventListener("click", function () {
@@ -309,20 +299,19 @@
 
     openModal(
       "岗位匹配速览：" + intent.targetTitle,
-      "正文保持通用全量展示，此弹窗帮助你快速聚焦该方向的匹配证据",
+      "正文完整呈现全部经历，此弹窗帮助你快速聚焦该方向的匹配证据",
       nodes,
       actions,
       triggerEl
     );
   }
 
-  /* Case Study Modal (Projects & Internships) */
+  /* Case Study Modal (architecture diagram, evaluation chart, or dual screenshots) */
   function openCaseModal(caseId, triggerEl) {
     const item = findCaseById(caseId);
     if (!item) return;
 
     const nodes = [];
-
     if (Array.isArray(item.keyMetrics) && item.keyMetrics.length) {
       const metricsGrid = createEl("div", "modal-metrics");
       item.keyMetrics.forEach(function (m) {
@@ -334,7 +323,6 @@
       nodes.push(metricsGrid);
     }
 
-    // Dual-screenshot interactive switcher for 《铲铲残局》
     if (Array.isArray(item.screenshots) && item.screenshots.length) {
       const gallery = createEl("div", "modal-gallery");
       const tabs = createEl("div", "modal-gallery-tabs");
@@ -350,15 +338,14 @@
         const s = item.screenshots[idx];
         shotImg.src = s.src;
         shotImg.alt = s.caption;
-        captionEl.textContent = s.caption + "（点击图片可放大查看）";
+        captionEl.textContent = s.caption + "（点击图片可放大预览）";
         Array.from(tabs.children).forEach(function (t, ti) {
           t.setAttribute("aria-pressed", ti === idx ? "true" : "false");
         });
       }
 
-      item.screenshots.forEach(function (s, idx) {
-        const label = idx === 0 ? "5×6 布阵实机图" : "自动战斗回放图";
-        const tb = createEl("button", "filter-pill", label);
+      item.screenshots.forEach(function (_s, idx) {
+        const tb = createEl("button", "filter-pill", idx === 0 ? "5×6 布阵实机图" : "自动战斗回放图");
         tb.type = "button";
         tb.addEventListener("click", function () {
           setShot(idx);
@@ -368,7 +355,7 @@
 
       shotBtn.addEventListener("click", function () {
         const cur = item.screenshots[activeIdx];
-        openLightbox(cur.src, cur.caption, shotBtn);
+        openLightbox(cur.src, cur.caption);
       });
 
       setShot(0);
@@ -378,7 +365,6 @@
       nodes.push(gallery);
     }
 
-    // Embedded SVG diagram / quantitative chart
     if (item.chartType) {
       const vizSvg = charts.byType(item.chartType);
       if (vizSvg) {
@@ -388,7 +374,6 @@
       }
     }
 
-    // Detailed bullet list
     if (Array.isArray(item.details) && item.details.length) {
       const ul = createEl("ul", "modal-list");
       item.details.forEach(function (d) {
@@ -428,61 +413,43 @@
     );
   }
 
-  /* Render Project Gallery */
+  /* Render Projects directly with FULL technical bullet points on homepage */
   function renderProjects() {
-    if (!els.projectGrid) return;
+    if (!els.projectList) return;
     const frag = document.createDocumentFragment();
     data.projects.forEach(function (proj) {
-      const card = createEl("article", proj.featured ? "project-card project-card--featured" : "project-card");
+      const card = createEl("article", "project-item");
       card.id = proj.domId;
 
-      const media = createEl("div", "project-media");
-      if (proj.coverImage) {
-        const img = createEl("img", "project-media-img");
-        img.src = proj.coverImage;
-        img.alt = proj.coverAlt || proj.title;
-        img.loading = "lazy";
-        media.appendChild(img);
-      } else if (proj.coverType) {
-        const svg = charts.byType(proj.coverType);
-        if (svg) media.appendChild(svg);
-      }
-      card.appendChild(media);
+      const main = createEl("div", "project-main");
+      const head = createEl("div", "entry-head");
+      head.appendChild(createEl("h3", "entry-title", proj.title));
+      head.appendChild(createEl("span", "entry-period", proj.period));
+      main.appendChild(head);
 
-      const body = createEl("div", "project-body");
-      const meta = createEl("div", "project-meta");
-      meta.appendChild(createEl("span", "", proj.subtitle));
-      meta.appendChild(createEl("span", "project-period", proj.period));
-      body.appendChild(meta);
+      main.appendChild(createEl("p", "entry-role", proj.subtitle));
 
-      body.appendChild(createEl("h3", "project-title", proj.title));
-      body.appendChild(createEl("p", "project-summary", proj.summary));
-
-      if (Array.isArray(proj.keyMetrics)) {
-        const stats = createEl("div", "project-stats");
-        proj.keyMetrics.forEach(function (m) {
-          const s = createEl("div");
-          s.appendChild(createEl("span", "project-stat-val", m.value));
-          s.appendChild(createEl("span", "project-stat-label", m.label));
-          stats.appendChild(s);
-        });
-        body.appendChild(stats);
-      }
-
-      const tags = createEl("div", "tag-row");
-      proj.tags.forEach(function (t) {
-        tags.appendChild(createEl("span", "tag", t));
+      const ul = createEl("ul", "entry-bullets");
+      proj.details.forEach(function (line) {
+        ul.appendChild(createEl("li", "", line));
       });
-      body.appendChild(tags);
+      main.appendChild(ul);
 
-      const footer = createEl("div", "project-footer");
-      const detailBtn = createEl("button", "btn btn--primary btn--small", "查看深度案例");
+      const tagRow = createEl("div", "tag-row");
+      proj.tags.forEach(function (t) {
+        tagRow.appendChild(createEl("span", "tag", t));
+      });
+      main.appendChild(tagRow);
+
+      const actions = createEl("div", "entry-actions");
+      const detailLabel = proj.screenshots ? "查看双实机图与流程" : "查看架构与量化图";
+      const detailBtn = createEl("button", "btn btn--primary btn--small", detailLabel);
       detailBtn.type = "button";
       detailBtn.appendChild(charts.buildIcon("arrowRight"));
       detailBtn.addEventListener("click", function () {
         openCaseModal(proj.id, detailBtn);
       });
-      footer.appendChild(detailBtn);
+      actions.appendChild(detailBtn);
 
       if (proj.link && isSafeHttpUrl(proj.link.url)) {
         const repoLink = createEl("a", "btn btn--small", proj.link.label);
@@ -490,14 +457,108 @@
         repoLink.target = "_blank";
         repoLink.rel = "noopener noreferrer";
         repoLink.appendChild(charts.buildIcon("external"));
-        footer.appendChild(repoLink);
+        actions.appendChild(repoLink);
+      }
+      main.appendChild(actions);
+      card.appendChild(main);
+
+      // Right compact visual aside
+      const aside = createEl("div", "project-aside");
+      const previewBtn = createEl(
+        "button",
+        proj.coverImage ? "project-preview-btn project-preview-btn--img" : "project-preview-btn"
+      );
+      previewBtn.type = "button";
+      previewBtn.setAttribute("aria-label", "放大查看 " + proj.title + " 图表或实机图");
+      if (proj.coverImage) {
+        const img = createEl("img", "project-thumb");
+        img.src = proj.coverImage;
+        img.alt = proj.coverAlt || proj.title;
+        img.loading = "lazy";
+        previewBtn.appendChild(img);
+        previewBtn.addEventListener("click", function () {
+          openCaseModal(proj.id, previewBtn);
+        });
+      } else if (proj.coverType) {
+        const svg = charts.byType(proj.coverType);
+        if (svg) previewBtn.appendChild(svg);
+        previewBtn.addEventListener("click", function () {
+          openCaseModal(proj.id, previewBtn);
+        });
+      }
+      aside.appendChild(previewBtn);
+
+      if (proj.previewCaption) {
+        aside.appendChild(createEl("p", "project-preview-caption", proj.previewCaption));
       }
 
-      body.appendChild(footer);
-      card.appendChild(body);
+      if (Array.isArray(proj.keyMetrics)) {
+        const kpiRow = createEl("div", "project-kpi-mini");
+        proj.keyMetrics.forEach(function (m) {
+          const box = createEl("div", "mini-kpi");
+          box.appendChild(createEl("span", "mini-kpi-val", m.value));
+          box.appendChild(createEl("span", "mini-kpi-label", m.label));
+          kpiRow.appendChild(box);
+        });
+        aside.appendChild(kpiRow);
+      }
+
+      card.appendChild(aside);
       frag.appendChild(card);
     });
-    els.projectGrid.replaceChildren(frag);
+    els.projectList.replaceChildren(frag);
+  }
+
+  /* Render Internships directly with FULL bullets on homepage */
+  function renderInternships() {
+    if (!els.internshipList) return;
+    const frag = document.createDocumentFragment();
+    data.internships.forEach(function (item) {
+      const card = createEl("article", "internship-card");
+      card.id = item.id;
+
+      const head = createEl("div", "entry-head");
+      head.appendChild(createEl("h3", "entry-title", item.org));
+      head.appendChild(createEl("span", "entry-period", item.period));
+      card.appendChild(head);
+
+      card.appendChild(createEl("p", "entry-role", item.role));
+
+      if (Array.isArray(item.metrics) && item.metrics.length) {
+        const mRow = createEl("div", "internship-metrics");
+        item.metrics.forEach(function (m) {
+          mRow.appendChild(createEl("span", "metric-pill", m));
+        });
+        card.appendChild(mRow);
+      }
+
+      const ul = createEl("ul", "entry-bullets");
+      item.details.forEach(function (d) {
+        ul.appendChild(createEl("li", "", d));
+      });
+      card.appendChild(ul);
+
+      const footer = createEl("div", "internship-footer");
+      const tags = createEl("div", "tag-row");
+      item.tags.forEach(function (t) {
+        tags.appendChild(createEl("span", "tag", t));
+      });
+      footer.appendChild(tags);
+
+      if (item.caseId) {
+        const btn = createEl("button", "btn btn--small", "查看复盘与流程图");
+        btn.type = "button";
+        btn.appendChild(charts.buildIcon("arrowRight"));
+        btn.addEventListener("click", function () {
+          openCaseModal(item.caseId, btn);
+        });
+        footer.appendChild(btn);
+      }
+
+      card.appendChild(footer);
+      frag.appendChild(card);
+    });
+    els.internshipList.replaceChildren(frag);
   }
 
   /* Render Quantitative Visualization Dashboard */
@@ -516,7 +577,7 @@
       },
       {
         title: "工程验证与缺陷闭环规模",
-        sub: "分栏展示不同量级实测指标，避免对数或轴压扁",
+        sub: "分栏展示不同量级实测指标，避免轴压扁",
         svg: charts.buildVerificationScaleChart()
       }
     ];
@@ -529,54 +590,6 @@
       frag.appendChild(box);
     });
     els.vizGrid.replaceChildren(frag);
-  }
-
-  /* Render Interactive Timeline */
-  function renderTimeline() {
-    if (!els.timelineList) return;
-    const frag = document.createDocumentFragment();
-    data.timeline.forEach(function (item) {
-      const row = createEl("article", "timeline-item");
-      row.id = item.id;
-      row.setAttribute("data-type", item.type);
-
-      const head = createEl("div", "timeline-head");
-      head.appendChild(createEl("h3", "timeline-org", item.org));
-      head.appendChild(createEl("span", "timeline-period", item.period));
-      row.appendChild(head);
-
-      row.appendChild(createEl("p", "timeline-role", item.role));
-      row.appendChild(createEl("p", "timeline-summary", item.summary));
-
-      if (Array.isArray(item.highlights) && item.highlights.length) {
-        const bullets = createEl("div", "timeline-bullets");
-        item.highlights.forEach(function (h) {
-          bullets.appendChild(createEl("span", "", h));
-        });
-        row.appendChild(bullets);
-      }
-
-      const footer = createEl("div", "timeline-footer");
-      const tags = createEl("div", "tag-row");
-      item.tags.forEach(function (t) {
-        tags.appendChild(createEl("span", "tag", t));
-      });
-      footer.appendChild(tags);
-
-      if (item.caseId) {
-        const detailBtn = createEl("button", "btn btn--small", "查看复盘与流程图");
-        detailBtn.type = "button";
-        detailBtn.appendChild(charts.buildIcon("arrowRight"));
-        detailBtn.addEventListener("click", function () {
-          openCaseModal(item.caseId, detailBtn);
-        });
-        footer.appendChild(detailBtn);
-      }
-
-      row.appendChild(footer);
-      frag.appendChild(row);
-    });
-    els.timelineList.replaceChildren(frag);
   }
 
   /* Render Skills Matrix */
@@ -609,31 +622,47 @@
     els.skillsGrid.replaceChildren(frag);
   }
 
-  /* Render Gaming Section */
-  function renderGaming() {
-    if (els.gamingPanel) {
-      els.gamingPanel.replaceChildren(
-        createEl("h3", "viz-card-title", "主力单品时长对比（0 起点）"),
-        charts.buildGamingBarsSvg()
-      );
-    }
-    if (els.gamingBadges) {
-      const frag = document.createDocumentFragment();
-      data.gaming.badges.forEach(function (b) {
-        const card = createEl("div", "gaming-badge");
-        card.appendChild(createEl("div", "gaming-badge-name", b.game));
-        card.appendChild(createEl("div", "gaming-badge-stat", b.stat));
-        card.appendChild(createEl("div", "gaming-badge-detail", b.detail));
-        frag.appendChild(card);
+  /* Render Education */
+  function renderEducation() {
+    if (!els.educationGrid) return;
+    const frag = document.createDocumentFragment();
+    data.education.forEach(function (edu) {
+      const card = createEl("article", "education-card");
+      const head = createEl("div", "entry-head");
+      head.appendChild(createEl("h3", "entry-title", edu.school));
+      head.appendChild(createEl("span", "entry-period", edu.period));
+      card.appendChild(head);
+
+      card.appendChild(createEl("p", "education-degree", edu.degree));
+      const ul = createEl("ul", "entry-bullets");
+      edu.details.forEach(function (d) {
+        ul.appendChild(createEl("li", "", d));
       });
-      els.gamingBadges.replaceChildren(frag);
-    }
-    if (els.gamingDetailsBody) {
-      els.gamingDetailsBody.replaceChildren(
-        createEl("p", "", "其他涉猎：" + data.gaming.others),
-        createEl("p", "", "偏好与拆解视角：" + data.gaming.preference)
-      );
-    }
+      card.appendChild(ul);
+      frag.appendChild(card);
+    });
+    els.educationGrid.replaceChildren(frag);
+  }
+
+  /* Render Gaming inside collapsed <details> drawer */
+  function renderGaming() {
+    if (!els.gamingContent) return;
+    const barsWrap = createEl("div", "gaming-bars-wrap");
+    barsWrap.appendChild(charts.buildGamingBarsSvg());
+
+    const badgesGrid = createEl("div", "gaming-badges");
+    data.gaming.badges.forEach(function (b) {
+      const card = createEl("div", "gaming-badge");
+      card.appendChild(createEl("div", "gaming-badge-name", b.game));
+      card.appendChild(createEl("div", "gaming-badge-stat", b.stat));
+      card.appendChild(createEl("div", "gaming-badge-detail", b.detail));
+      badgesGrid.appendChild(card);
+    });
+
+    const othersP = createEl("p", "gaming-note", "其他涉猎：" + data.gaming.others);
+    const prefP = createEl("p", "gaming-note", "偏好与拆解视角：" + data.gaming.preference);
+
+    els.gamingContent.replaceChildren(barsWrap, badgesGrid, othersP, prefP);
   }
 
   /* Render Footer Quick Intent List */
@@ -654,7 +683,7 @@
     els.footerIntentList.replaceChildren(frag);
   }
 
-  /* Bind static controls & keyboard events */
+  /* Bind controls */
   function bindEvents() {
     if (els.modalClose) {
       els.modalClose.replaceChildren(charts.buildIcon("close"));
@@ -663,19 +692,6 @@
     if (els.modalBackdrop) els.modalBackdrop.addEventListener("click", closeModal);
     if (els.lightboxClose) els.lightboxClose.addEventListener("click", closeLightbox);
     if (els.lightboxBackdrop) els.lightboxBackdrop.addEventListener("click", closeLightbox);
-
-    if (els.heroShowcaseHint) {
-      els.heroShowcaseHint.prepend(charts.buildIcon("zoom"));
-    }
-    if (els.heroShowcaseBtn) {
-      els.heroShowcaseBtn.addEventListener("click", function () {
-        openLightbox(
-          "assets/chancan-board.jpg",
-          "《铲铲残局》5×6 战术布阵棋盘实机界面（敌情预告、原地射程与单位档案）",
-          els.heroShowcaseBtn
-        );
-      });
-    }
 
     if (els.themeBtn) {
       els.themeBtn.addEventListener("click", function () {
@@ -713,23 +729,9 @@
       });
     });
 
-    els.timelineFilters.forEach(function (pill) {
-      pill.addEventListener("click", function () {
-        const filter = pill.getAttribute("data-timeline-filter");
-        els.timelineFilters.forEach(function (p) {
-          p.setAttribute("aria-pressed", p === pill ? "true" : "false");
-        });
-        if (!els.timelineList) return;
-        Array.from(els.timelineList.children).forEach(function (item) {
-          const itemType = item.getAttribute("data-type");
-          item.hidden = !(filter === "all" || filter === itemType);
-        });
-      });
-    });
-
     if (currentIntentParam && els.intentBanner && els.intentBannerText) {
       const intent = data.intents[currentIntentParam];
-      els.intentBannerText.textContent = "你正在通过「" + intent.label + "」专属链接访问（正文展示完整通用经历）。";
+      els.intentBannerText.textContent = "你正在通过「" + intent.label + "」专属链接访问（正文完整展示全部工程与实习经历）。";
       els.intentBanner.hidden = false;
       els.intentChips.forEach(function (chip) {
         chip.classList.toggle("is-active", chip.getAttribute("data-intent") === currentIntentParam);
@@ -757,12 +759,12 @@
     });
   }
 
-  // Bootstrap
   initTheme();
   renderProjects();
+  renderInternships();
   renderVizDashboard();
-  renderTimeline();
   renderSkills();
+  renderEducation();
   renderGaming();
   renderFooterIntents();
   bindEvents();
