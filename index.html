@@ -7,7 +7,7 @@
   <meta name="description" content="于滔，28 届计算机科学与技术硕士在读。完整展示 LLM 路径规划、Spring Boot 推荐系统、《铲铲残局》双端求解器及晶晨半导体、新石器慧通、软通动力实习经历；支持点击四个求职意向查看岗位匹配速览弹窗。">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/styles.css?v=2.1">
+  <link rel="stylesheet" href="css/styles.css?v=2.2">
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳至正文</a>
@@ -52,8 +52,8 @@
             <p class="hero-summary">习惯先把问题测清楚再做工程改造：在大模型评测、软硬件程控自动化、后端性能调优与双端状态机验证中，用可复现的数据与自动化测试稳住系统。</p>
 
             <div class="intent-block">
-              <p class="intent-heading">求职意向（点击弹出岗位匹配速览）</p>
-              <div id="intent-chips" class="intent-chips" role="group" aria-label="四个求职意向，点击弹出岗位匹配速览">
+              <p class="intent-heading">求职意向（点击查看岗位匹配速览）</p>
+              <div id="intent-chips" class="intent-chips" role="group" aria-label="四个求职意向，点击查看岗位匹配速览">
                 <button class="intent-chip" type="button" data-intent="ai" data-tone="accent">AI 应用开发</button>
                 <button class="intent-chip" type="button" data-intent="backend" data-tone="teal">后端与 C++</button>
                 <button class="intent-chip" type="button" data-intent="qa" data-tone="amber">测试开发</button>
@@ -93,7 +93,6 @@
                 <div class="metric-label">LC 189 + AcWing 200 · 省银省一</div>
               </div>
             </div>
-            <p class="hero-kpi-foot">3 个核心工程项目、3 段企业实习完整呈现在正文，无需逐个点开即可通读。</p>
           </aside>
         </div>
       </div>
@@ -103,9 +102,105 @@
       <div class="container">
         <div class="section-head">
           <h2 id="projects-heading" class="section-title">核心项目经历</h2>
-          <p class="section-desc">完整技术要点直接展开阅读，右侧配紧凑架构图或实机缩略图，可弹窗放大查看细节。</p>
+          <p class="section-desc">涵盖大模型评测、后端推荐与求解验证，点击图示查看细节。</p>
         </div>
-        <div id="project-list" class="project-list"></div>
+        <div id="project-list" class="project-list">
+          <article class="project-item" id="proj-llm-transit">
+            <div class="project-main">
+              <div class="entry-head">
+                <h3 class="entry-title">LLM + 响应式公交个性化路径规划系统</h3>
+                <span class="entry-period">2025.09 至今</span>
+              </div>
+              <p class="entry-role">硕士研究课题 核心开发</p>
+              <ul class="entry-bullets">
+                <li>需求映射：将乘客口语化出行偏好（如“不想爬坡”“少换乘”）转成路网权重，结合 GTFS 真实公交数据与 TOPSIS 多目标排序生成可执行路径方案。</li>
+                <li>双层评测定位问题：针对模型语义看似理解但真实路网走不通的痛点，构建 90 条与 336 条两套标注用例横向对比 Qwen、GLM、DeepSeek，测出执行层准确率仅 15% 至 36%。</li>
+                <li>约束兜底改造：据此改为规则优先解析配合硬约束校验器兜底，防止不合法推荐流入最终路径结果。</li>
+                <li>回归与规模实验：搭建 2,992 项自动化测试（含 144 个子测试）和快照漂移检查；在 6,446 个站点、421,960 条连接的完整公交路网上运行 36 组配置实验，留存超时与失败样本用于定位推理和检索瓶颈。</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">PyTorch</span>
+                <span class="tag">Qwen / GLM / DeepSeek</span>
+                <span class="tag">GTFS</span>
+                <span class="tag">TOPSIS</span>
+              </div>
+            </div>
+            <div class="project-aside">
+              <div class="project-kpi-mini">
+                <div class="mini-kpi"><span class="mini-kpi-val">15%–36%</span><span class="mini-kpi-label">直接生成执行率</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">2,992</span><span class="mini-kpi-label">自动化回归测试</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">6,446</span><span class="mini-kpi-label">公交路网站点</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-item" id="proj-springboot">
+            <div class="project-main">
+              <div class="entry-head">
+                <h3 class="entry-title">基于 Spring Boot 的旅游推荐系统设计与实现</h3>
+                <span class="entry-period">2024.03 至 2024.07</span>
+              </div>
+              <p class="entry-role">独立开发（后端架构与推荐策略）</p>
+              <ul class="entry-bullets">
+                <li>权限与安全：设计游客、普通用户和管理员三级角色体系，在服务端统一完成接口鉴权与数据隔离，避免越权访问。</li>
+                <li>业务与数据沉淀：开发景点收藏分组、批量管理和热度统计等模块，把用户浏览与收藏行为沉淀为推荐输入。</li>
+                <li>推荐策略：针对新用户和新景点的冷启动问题，结合协同过滤、内容匹配与热门榜单三种策略实现多维度动态榜单，推荐点击率提升 35%。</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Java</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">RBAC</span>
+                <span class="tag">协同过滤</span>
+              </div>
+            </div>
+            <div class="project-aside">
+              <div class="project-kpi-mini">
+                <div class="mini-kpi"><span class="mini-kpi-val">3 级</span><span class="mini-kpi-label">角色鉴权隔离</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">3 策略</span><span class="mini-kpi-label">冷启动动态融合</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">+35%</span><span class="mini-kpi-label">推荐点击率提升</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-item" id="proj-chancan">
+            <div class="project-main">
+              <div class="entry-head">
+                <h3 class="entry-title">《铲铲残局》自走棋求解器与双端原型系统</h3>
+                <span class="entry-period">2026.10 至 2026.11</span>
+              </div>
+              <p class="entry-role">光子高校共创训练营 独立完成</p>
+              <ul class="entry-bullets">
+                <li>确定性求解器：用 Python 编写残局状态求解器，约 1 秒内枚举单题全部 9,240 种布阵，用于定量核对关卡难度与可行解法数量。</li>
+                <li>双端一致性验证：针对 Python 求解器与 JS/微信端两份战斗规则实现，编写差分测试脚本在 75,240 个局面上逐事件比对战斗日志，确认结果零偏差。</li>
+                <li>工程交付与回归：建立网页端 9 组与微信端 18 项回归检查（覆盖两种画布尺寸）；体验版 0.9.1（约 895KB）上传后依据试玩反馈完成三轮迭代（首局引导、主界面减字、射程与音效）。</li>
+                <li>玩法与文档：将自走棋改造为连续三关残局（跨关保留支援、每关限用一项），独立完成主策划案、数值与关卡附录及程序设计文档。</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Canvas</span>
+                <span class="tag">微信小游戏</span>
+                <span class="tag">差分测试</span>
+              </div>
+              <div class="entry-actions">
+                <a class="btn btn--small" href="https://gitee.com/wanyi-ship/turn-based-strategy-mini-games" target="_blank" rel="noopener noreferrer">Gitee 开源仓库</a>
+              </div>
+            </div>
+            <div class="project-aside">
+              <div class="project-preview-btn project-preview-btn--img">
+                <img class="project-thumb" src="assets/chancan-board.jpg" alt="《铲铲残局》5×6 战术布阵棋盘实机缩略图" loading="lazy">
+              </div>
+              <p class="project-preview-caption">双端原型实机图（弹窗内可切换战斗回放）</p>
+              <div class="project-kpi-mini">
+                <div class="mini-kpi"><span class="mini-kpi-val">9,240</span><span class="mini-kpi-label">单题约 1 秒枚举</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">75,240</span><span class="mini-kpi-label">双端零偏差局面</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">895 KB</span><span class="mini-kpi-label">体验版 0.9.1 包体</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -113,9 +208,89 @@
       <div class="container">
         <div class="section-head">
           <h2 id="internships-heading" class="section-title">实习经历</h2>
-          <p class="section-desc">覆盖软硬件程控自动化测试、Android/Linux 显示层调试、自动驾驶点云质检与 SQL 性能调优。</p>
+          <p class="section-desc">覆盖软硬件程控自动化、Android/Linux 显示底层排障、自动驾驶点云质检与 SQL 慢查询调优。</p>
         </div>
-        <div id="internship-list" class="internship-list"></div>
+        <div id="internship-list" class="internship-list">
+          <article class="internship-card" id="exp-amlogic">
+            <div class="entry-head">
+              <h3 class="entry-title">晶晨半导体（amlogic）</h3>
+              <span class="entry-period">2026.06 至 2026.09</span>
+            </div>
+            <p class="entry-role">软件开发 / 测试开发实习生（SW / FAE SW）</p>
+            <div class="internship-metrics">
+              <span class="metric-pill">耗时 20 → 3 分钟</span>
+              <span class="metric-pill">重复偏差 &lt; 8%</span>
+              <span class="metric-pill">闭环 27 个显示缺陷</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>独立开发 DisplayHDR-CTS 面板响应时间自动化测试程序，通过 VISA/SCPI 协议用 C++ 和 Python 程控示波器，将设备连接、Profile 与电压校准、垂直档位、触发和时基配置做成一键流程。</li>
+              <li>设计多次采集、波形对齐再取平均的降噪算法，自动计算 GtG 响应时间、尾部稳定性、过冲和 CSF 指标并输出达标判定，单块面板测试耗时从约 20 分钟压缩至约 3 分钟，重复测试偏差控制在 8% 以内。</li>
+              <li>参与海外 TV 项目 LCD、Pixel、HDR 显示模块功能测试与调试，沿 Android/Linux 框架层追查到驱动层定位根因并回归确认，累计闭环 27 个显示缺陷。</li>
+              <li>完成显示器 OSD 菜单功能测试，并独立编写 Python/Shell 日志自动筛选分析与代码提交统计脚本，减少重复性人工工作。</li>
+            </ul>
+            <div class="internship-footer">
+              <div class="tag-row">
+                <span class="tag">C++</span>
+                <span class="tag">Python</span>
+                <span class="tag">Shell</span>
+                <span class="tag">VISA/SCPI</span>
+                <span class="tag">Android/Linux</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="internship-card" id="exp-neolix">
+            <div class="entry-head">
+              <h3 class="entry-title">新石器慧通（北京）科技有限公司</h3>
+              <span class="entry-period">2025.06 至 2025.08</span>
+            </div>
+            <p class="entry-role">自动驾驶部门 点云工程师</p>
+            <div class="internship-metrics">
+              <span class="metric-pill">累计交付 223 张</span>
+              <span class="metric-pill">3 类高风险场景</span>
+              <span class="metric-pill">统一验收口径</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>负责无人车部署前的点云地图建图、质检与异常排查，重点核查隧道、桥梁、旷野等定位高风险场景的点云分层、重影、缺失等缺陷并判断归属建图或定位环节。</li>
+              <li>针对早期交付验收尺度不统一、同类问题反复返工的情况，梳理制定点云地图交付质检标准与问题分类规范，统一团队判错口径。</li>
+              <li>全程跟进每个缺陷从提单反馈、研发修复到重新复检的闭环过程，累计完成 223 张点云地图质检交付。</li>
+            </ul>
+            <div class="internship-footer">
+              <div class="tag-row">
+                <span class="tag">点云建图</span>
+                <span class="tag">数据质检</span>
+                <span class="tag">规范制定</span>
+                <span class="tag">缺陷闭环</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="internship-card" id="exp-isoftstone">
+            <div class="entry-head">
+              <h3 class="entry-title">软通动力信息技术（集团）股份有限公司</h3>
+              <span class="entry-period">2023.07 至 2023.09</span>
+            </div>
+            <p class="entry-role">数据分析实习生</p>
+            <div class="internship-metrics">
+              <span class="metric-pill">报表 分钟 → 秒级</span>
+              <span class="metric-pill">多源数仓 ETL</span>
+              <span class="metric-pill">动态数据大屏</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>参与旅游行业多源业务数据的数仓建设，围绕收入、客流量和景区信息编写 SQL 脚本完成抽取、清洗、格式规整与一致性核对。</li>
+              <li>针对核心数据报表查询缓慢问题逐条排查慢查询 SQL 执行逻辑，通过补建合适的联合索引和调整查询条件，将关键报表生成耗时从分钟级压至秒级。</li>
+              <li>基于 ECharts 独立开发旅游行业动态数据大屏，将零散业务表转为收入趋势、热门景区分布与高性价比产品视图支撑决策。</li>
+            </ul>
+            <div class="internship-footer">
+              <div class="tag-row">
+                <span class="tag">SQL</span>
+                <span class="tag">MySQL 联合索引</span>
+                <span class="tag">ETL</span>
+                <span class="tag">ECharts</span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -123,9 +298,38 @@
       <div class="container">
         <div class="section-head">
           <h2 id="metrics-heading" class="section-title">关键工程量化看板</h2>
-          <p class="section-desc">所有图表均来自简历公开实测数据，坐标起点诚实标注，随浅/深色主题自动适配。</p>
+          <p class="section-desc">核心工程提效与评测实测对比；悬停或点击图表条目可查看测试条件与改造依据。</p>
         </div>
-        <div id="viz-grid" class="viz-grid"></div>
+        <div id="viz-grid" class="viz-grid">
+          <article class="viz-card">
+            <h3 class="viz-card-title">示波器程控自动化提效</h3>
+            <p class="viz-card-sub">晶晨半导体 DisplayHDR-CTS：人工调机 vs 程控采集</p>
+            <p class="viz-insight">人工调机约 20 分钟/块，经 VISA/SCPI 程控自动化与对齐平均降噪后压至约 3 分钟（-85%，重复偏差 &lt; 8%）。</p>
+          </article>
+          <article class="viz-card">
+            <h3 class="viz-card-title">LLM 双层评测定位执行瓶颈</h3>
+            <p class="viz-card-sub">90 / 336 条用例实测执行层准确率 → 规则与硬约束兜底</p>
+            <p class="viz-insight">横向评测 Qwen、GLM、DeepSeek 发现直接生成执行层准确率仅 15%–36%，据此改为规则优先解析与硬约束校验兜底。</p>
+          </article>
+        </div>
+        <div id="viz-strip" class="viz-strip" aria-label="工程验证与缺陷闭环规模">
+          <div class="viz-strip-item" data-tone="accent">
+            <span class="viz-strip-val">75,240 <span class="viz-strip-unit">局面</span></span>
+            <span class="viz-strip-label">《铲铲残局》双端逐事件差分（零偏差）</span>
+          </div>
+          <div class="viz-strip-item" data-tone="teal">
+            <span class="viz-strip-val">2,992 <span class="viz-strip-unit">项</span></span>
+            <span class="viz-strip-label">LLM 路径规划测试（144 子测试）</span>
+          </div>
+          <div class="viz-strip-item" data-tone="amber">
+            <span class="viz-strip-val">223 <span class="viz-strip-unit">张</span></span>
+            <span class="viz-strip-label">自动驾驶点云地图交付质检闭环</span>
+          </div>
+          <div class="viz-strip-item" data-tone="muted">
+            <span class="viz-strip-val">27 <span class="viz-strip-unit">个</span></span>
+            <span class="viz-strip-label">海外 TV 显示模块框驱层缺陷闭环</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -133,9 +337,45 @@
       <div class="container">
         <div class="section-head">
           <h2 id="skills-heading" class="section-title">专业技能与证据链</h2>
-          <p class="section-desc">每组能力均挂接真实项目或实习佐证，点击右下角按钮可直接弹出对应复盘与图表。</p>
+          <p class="section-desc">每组能力均挂接真实项目与实习证据，点击卡片左下角按钮可直接查看对应复盘。</p>
         </div>
-        <div id="skills-grid" class="skills-grid"></div>
+        <div id="skills-grid" class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-head">
+              <h3 class="skill-title">编程语言与算法</h3>
+              <span class="skill-level">核心主力</span>
+            </div>
+            <p class="skill-detail">常用 C/C++ 与 Python，熟悉 Java、JavaScript、SQL 与 Shell；LeetCode 189 题、AcWing 200 题，CCPC 广西省赛银牌、蓝桥杯省一、数学建模省一。</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-head">
+              <h3 class="skill-title">大模型与评测工程</h3>
+              <span class="skill-level">研究方向</span>
+            </div>
+            <p class="skill-detail">熟悉 LLM 需求解析、提示词调优、多模型对比评测（Qwen / GLM / DeepSeek）与规则/硬约束兜底，用 PyTorch 复现过 Transformer 结构。</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-head">
+              <h3 class="skill-title">后端与数据库</h3>
+              <span class="skill-level">项目实战</span>
+            </div>
+            <p class="skill-detail">熟悉 Spring Boot、RBAC 三级权限与服务端数据隔离、MySQL 联合索引慢查询调优、ETL 数据清洗与 ECharts 动态大屏。</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-head">
+              <h3 class="skill-title">系统底层与测试开发</h3>
+              <span class="skill-level">工程闭环</span>
+            </div>
+            <p class="skill-detail">熟悉 Linux 命令、Git 与 Docker 基础；具备 VISA/SCPI 示波器程控、Android/Linux 显示框架到驱动层排障、差分测试、快照回归与点云质检规范经验。</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-head">
+              <h3 class="skill-title">游戏玩法与原型验证</h3>
+              <span class="skill-level">拓展方向</span>
+            </div>
+            <p class="skill-detail">能系统分析游戏机制、关卡动线与敌人 AI，撰写策划案与数值附录；具备 Python 求解器、JS/Canvas 与微信小游戏独立原型及三轮试玩迭代经验。</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -143,16 +383,70 @@
       <div class="container">
         <div class="section-head">
           <h2 id="education-heading" class="section-title">教育与校园经历</h2>
-          <p class="section-desc">本科与硕士均为计算机科学与技术专业，附竞赛获奖与学生社团组织经历。</p>
+          <p class="section-desc">本硕均为计算机科学与技术专业，附学科竞赛与学生社团组织经历。</p>
         </div>
-        <div id="education-grid" class="education-grid"></div>
+        <div id="education-grid" class="education-grid">
+          <article class="education-card">
+            <div class="entry-head">
+              <h3 class="entry-title">桂林理工大学</h3>
+              <span class="entry-period">2025 至 2028</span>
+            </div>
+            <p class="education-degree">计算机科学与技术 硕士在读</p>
+            <ul class="entry-bullets">
+              <li>研究方向：LLM 出行需求解析与公交推荐，涉及规则解析、约束校验、多目标排序与模型评测。</li>
+              <li>竞赛与实践：CCPC 广西省赛银牌、蓝桥杯省一等奖；PyTorch 复现 Transformer 结构；腾讯游戏客户端训练营、光子高校共创训练营（游戏策划方向）。</li>
+            </ul>
+          </article>
+          <article class="education-card">
+            <div class="entry-head">
+              <h3 class="entry-title">西安建筑科技大学</h3>
+              <span class="entry-period">2020 至 2024</span>
+            </div>
+            <p class="education-degree">计算机科学与技术 本科</p>
+            <ul class="entry-bullets">
+              <li>学业成绩：GPA 3.7/5.0，专业排名 15/135，连续两年校级三等奖学金，数学建模省级一等奖。</li>
+              <li>主修与社团：数据结构、操作系统、计算机网络、数据库原理、软件工程、计算机组成原理；曾任院级计算机科协主席（2020.09 至 2023.05）与记者团部员（2020.09 至 2022.06）。</li>
+            </ul>
+          </article>
+        </div>
 
         <details id="gaming" class="gaming-collapsible">
           <summary class="gaming-collapsible-summary">
             <span class="gaming-collapsible-title">游戏履历与机制拆解（泰拉瑞亚 900+h / 饥荒 800+h / 王者巅峰 1800+ 等）</span>
             <span class="gaming-collapsible-hint">面向游戏岗位点击展开</span>
           </summary>
-          <div id="gaming-content" class="gaming-collapsible-body"></div>
+          <div id="gaming-content" class="gaming-collapsible-body">
+            <p class="gaming-note">核心单品时长：泰拉瑞亚 900+ 小时（全 Boss / 建筑 / 电路 / 灾厄）、饥荒 800+ 小时（单人 / 联机长期档全季节通关）。</p>
+            <div class="gaming-badges">
+              <div class="gaming-badge">
+                <div class="gaming-badge-name">王者荣耀</div>
+                <div class="gaming-badge-stat">6 年经验</div>
+                <div class="gaming-badge-detail">巅峰赛最高 1800+，多赛季王者</div>
+              </div>
+              <div class="gaming-badge">
+                <div class="gaming-badge-name">荒野乱斗</div>
+                <div class="gaming-badge-stat">总杯数 2w+</div>
+                <div class="gaming-badge-detail">中期入坑，多个绿牌英雄</div>
+              </div>
+              <div class="gaming-badge">
+                <div class="gaming-badge-name">光·遇</div>
+                <div class="gaming-badge-stat">开服玩家</div>
+                <div class="gaming-badge-detail">翅膀全收集，全图毕业，常驻雨林</div>
+              </div>
+              <div class="gaming-badge">
+                <div class="gaming-badge-name">球球大作战</div>
+                <div class="gaming-badge-stat">多年经验</div>
+                <div class="gaming-badge-detail">生存模式常进前 10，合作配合默契</div>
+              </div>
+              <div class="gaming-badge">
+                <div class="gaming-badge-name">植物大战僵尸融合版</div>
+                <div class="gaming-badge-stat">深度体验</div>
+                <div class="gaming-badge-detail">全植物解锁，自制关卡选手</div>
+              </div>
+            </div>
+            <p class="gaming-note">其他涉猎：元气骑士、金铲铲之战、原神、奥日、部落冲突、洛克王国、梦幻西游、愤怒的小鸟、贪吃蛇大作战、第五人格、保卫萝卜、月圆之夜、神庙逃亡、开心消消乐、奇迹暖暖等。</p>
+            <p class="gaming-note">偏好与拆解视角：偏好 MOBA、FPS、沙盒生存与轻竞技类型，热衷策略性高、操作与思维并重的玩法；善于从玩家视角拆解关卡结构、敌人 AI、地图动线与资源分布，对竞技平衡性与内容可重玩性较为敏感。</p>
+          </div>
         </details>
       </div>
     </section>
@@ -179,7 +473,12 @@
 
         <div class="share-panel">
           <p class="share-panel-title">快速打开方向匹配速览弹窗</p>
-          <div id="footer-intent-list" class="share-list"></div>
+          <div id="footer-intent-list" class="share-list">
+            <a class="share-btn" href="?intent=ai"><span>AI 应用开发</span><span class="share-param">?intent=ai</span></a>
+            <a class="share-btn" href="?intent=backend"><span>后端与 C++</span><span class="share-param">?intent=backend</span></a>
+            <a class="share-btn" href="?intent=qa"><span>测试开发</span><span class="share-param">?intent=qa</span></a>
+            <a class="share-btn" href="?intent=game"><span>游戏策划与原型</span><span class="share-param">?intent=game</span></a>
+          </div>
         </div>
       </div>
 
@@ -210,7 +509,7 @@
   <div id="lightbox-root" class="lightbox-root" hidden>
     <div id="lightbox-backdrop" class="modal-backdrop"></div>
     <div class="lightbox-inner" role="dialog" aria-modal="true" aria-label="实机截图大图预览">
-      <img id="lightbox-img" class="lightbox-img" src="assets/chancan-board.jpg" alt="">
+      <img id="lightbox-img" class="lightbox-img" src="assets/chancan-board.jpg" alt="" loading="lazy" decoding="async">
       <div class="lightbox-bar">
         <span id="lightbox-caption" class="lightbox-caption"></span>
         <button id="lightbox-close" class="btn btn--small" type="button">关闭预览 (Esc)</button>
@@ -220,8 +519,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="js/resume-data.js?v=2.1" defer></script>
-  <script src="js/charts.js?v=2.1" defer></script>
-  <script src="js/app.js?v=2.1" defer></script>
+  <script src="js/resume-data.js?v=2.2" defer></script>
+  <script src="js/charts.js?v=2.2" defer></script>
+  <script src="js/app.js?v=2.2" defer></script>
 </body>
 </html>

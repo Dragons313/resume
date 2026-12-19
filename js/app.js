@@ -7,6 +7,7 @@
 
   const THEME_STORAGE_KEY = "yutao-resume-theme";
   let lastTriggerEl = null;
+  let lastLightboxTriggerEl = null;
   let toastTimer = null;
   let currentIntentParam = resolveIntentFromUrl();
 
@@ -18,12 +19,14 @@
     intentBannerText: document.getElementById("intent-banner-text"),
     intentBannerOpen: document.getElementById("intent-banner-open"),
     intentBannerClose: document.getElementById("intent-banner-close"),
+    navLinks: Array.from(document.querySelectorAll('.nav-links a[href^="#"]')),
     intentChips: Array.from(document.querySelectorAll("[data-intent]")),
     copyEmailHero: document.getElementById("btn-copy-email-hero"),
     copyEmailFooter: document.getElementById("btn-copy-email-footer"),
     projectList: document.getElementById("project-list"),
     internshipList: document.getElementById("internship-list"),
     vizGrid: document.getElementById("viz-grid"),
+    vizStrip: document.getElementById("viz-strip"),
     skillsGrid: document.getElementById("skills-grid"),
     educationGrid: document.getElementById("education-grid"),
     gamingDetails: document.getElementById("gaming"),
@@ -70,11 +73,15 @@
   }
 
   function buildIntentUrl(intentKey) {
-    const url = new URL(window.location.href);
-    url.searchParams.delete("role");
-    url.searchParams.set("intent", intentKey);
-    url.hash = "";
-    return url.toString();
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("role");
+      url.searchParams.set("intent", intentKey);
+      url.hash = "";
+      return url.toString();
+    } catch (_err) {
+      return "?intent=" + encodeURIComponent(intentKey);
+    }
   }
 
   function showToast(message) {
@@ -107,6 +114,8 @@
     let ok = false;
     try {
       ok = document.execCommand("copy");
+    } catch (_err) {
+      ok = false;
     } finally {
       document.body.removeChild(ta);
     }
@@ -165,6 +174,104 @@
     update();
   }
 
+  /* Scrollspy for sticky header navigation */
+  function initScrollSpy() {
+    if (!els.navLinks || !els.navLinks.length) return;
+    const sections = els.navLinks
+      .map(function (link) {
+        const href = link.getAttribute("href");
+        const id = href && href.charAt(0) === "#" ? href.slice(1) : "";
+        return id ? document.getElementById(id) : null;
+      })
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    function setActive(activeId) {
+      els.navLinks.forEach(function (link) {
+        const matched = link.getAttribute("href") === "#" + activeId;
+        link.classList.toggle("is-current", matched);
+        if (matched) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function updateByPosition() {
+      const doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 24) {
+        setActive(sections[sections.length - 1].id);
+        return;
+      }
+      if (window.scrollY < 160) {
+        setActive("");
+        return;
+      }
+      const probeY = 140;
+      let current = sections[0].id;
+      sections.forEach(function (sec) {
+        if (sec.getBoundingClientRect().top <= probeY) {
+          current = sec.id;
+        }
+      });
+      setActive(current);
+    }
+
+    if (typeof window.IntersectionObserver === "function") {
+      const observer = new window.IntersectionObserver(
+        function () {
+          updateByPosition();
+        },
+        { rootMargin: "-18% 0px -65% 0px", threshold: [0, 0.25, 0.6] }
+      );
+      sections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+    }
+
+    let spying = false;
+    window.addEventListener("scroll", function () {
+      if (!spying) {
+        spying = true;
+        window.requestAnimationFrame(function () {
+          updateByPosition();
+          spying = false;
+        });
+      }
+    }, { passive: true });
+    window.addEventListener("hashchange", updateByPosition);
+    updateByPosition();
+  }
+
+  /* Focus trap helper for modal and lightbox (supports HTML & SVG focusables) */
+  function trapFocus(container, event) {
+    if (!container) return;
+    const selector = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusables = Array.from(container.querySelectorAll(selector)).filter(function (el) {
+      return !el.hidden && el.getClientRects().length > 0 && window.getComputedStyle(el).visibility !== "hidden";
+    });
+    if (!focusables.length) {
+      event.preventDefault();
+      return;
+    }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+    if (!container.contains(active)) {
+      event.preventDefault();
+      first.focus();
+      return;
+    }
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   /* Jump and pulse highlight (auto-opens collapsed gaming drawer when targeted) */
   function jumpAndHighlight(domId) {
     const target = document.getElementById(domId);
@@ -183,8 +290,9 @@
   }
 
   /* Lightbox */
-  function openLightbox(src, caption) {
+  function openLightbox(src, caption, triggerEl) {
     if (!els.lightboxRoot || !els.lightboxImg) return;
+    lastLightboxTriggerEl = triggerEl || document.activeElement;
     els.lightboxImg.src = src;
     els.lightboxImg.alt = caption || "实机截图预览";
     if (els.lightboxCaption) els.lightboxCaption.textContent = caption || "";
@@ -196,11 +304,20 @@
   function closeLightbox() {
     if (!els.lightboxRoot || els.lightboxRoot.hidden) return;
     els.lightboxRoot.hidden = true;
-    if (!els.modalRoot || els.modalRoot.hidden) {
-      document.body.classList.remove("modal-open");
-      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
-        lastTriggerEl.focus();
+    const returnTarget = lastLightboxTriggerEl;
+    lastLightboxTriggerEl = null;
+    if (els.modalRoot && !els.modalRoot.hidden) {
+      if (returnTarget && typeof returnTarget.focus === "function" && els.modalRoot.contains(returnTarget)) {
+        returnTarget.focus();
+      } else if (els.modalClose) {
+        els.modalClose.focus();
       }
+      return;
+    }
+    document.body.classList.remove("modal-open");
+    const fallbackTarget = returnTarget || lastTriggerEl;
+    if (fallbackTarget && typeof fallbackTarget.focus === "function") {
+      fallbackTarget.focus();
     }
   }
 
@@ -281,8 +398,12 @@
     copyBtn.type = "button";
     copyBtn.prepend(charts.buildIcon("copy"));
     copyBtn.addEventListener("click", async function () {
-      const ok = await copyText(buildIntentUrl(intentKey));
-      showToast(ok ? "已复制 " + intent.label + " 直达链接" : "复制失败，请从地址栏手动复制");
+      try {
+        const ok = await copyText(buildIntentUrl(intentKey));
+        showToast(ok ? "已复制 " + intent.label + " 直达链接" : "复制失败，请从地址栏手动复制");
+      } catch (_err) {
+        showToast("复制失败，请从地址栏手动复制");
+      }
     });
     actions.push(copyBtn);
 
@@ -290,7 +411,6 @@
       const firstCaseId = intent.recommendedIds[0].caseId;
       const caseBtn = createEl("button", "btn", "查看首选图表与复盘");
       caseBtn.type = "button";
-      caseBtn.appendChild(charts.buildIcon("arrowRight"));
       caseBtn.addEventListener("click", function () {
         openCaseModal(firstCaseId, triggerEl);
       });
@@ -355,7 +475,7 @@
 
       shotBtn.addEventListener("click", function () {
         const cur = item.screenshots[activeIdx];
-        openLightbox(cur.src, cur.caption);
+        openLightbox(cur.src, cur.caption, shotBtn);
       });
 
       setShot(0);
@@ -370,6 +490,7 @@
       if (vizSvg) {
         const vizWrap = createEl("div", "modal-viz");
         vizWrap.appendChild(vizSvg);
+        attachChartInsights(vizSvg, vizWrap);
         nodes.push(vizWrap);
       }
     }
@@ -445,7 +566,6 @@
       const detailLabel = proj.screenshots ? "查看双实机图与流程" : "查看架构与量化图";
       const detailBtn = createEl("button", "btn btn--primary btn--small", detailLabel);
       detailBtn.type = "button";
-      detailBtn.appendChild(charts.buildIcon("arrowRight"));
       detailBtn.addEventListener("click", function () {
         openCaseModal(proj.id, detailBtn);
       });
@@ -548,7 +668,6 @@
       if (item.caseId) {
         const btn = createEl("button", "btn btn--small", "查看复盘与流程图");
         btn.type = "button";
-        btn.appendChild(charts.buildIcon("arrowRight"));
         btn.addEventListener("click", function () {
           openCaseModal(item.caseId, btn);
         });
@@ -561,24 +680,54 @@
     els.internshipList.replaceChildren(frag);
   }
 
-  /* Render Quantitative Visualization Dashboard */
+  /* Shared interactive SVG chart insight binder (used by homepage dashboard & case modals) */
+  function attachChartInsights(svg, container, defaultInsight) {
+    if (!svg || !container) return;
+    const hitRows = Array.from(svg.querySelectorAll(".viz-hit-row"));
+    if (!hitRows.length) return;
+    const selectedRow = hitRows.find(function (r) { return r.classList.contains("is-selected"); }) || hitRows[0];
+    const initialText = defaultInsight || selectedRow.getAttribute("data-insight") || "";
+    const insightEl = createEl("p", "viz-insight", initialText);
+    insightEl.setAttribute("aria-live", "polite");
+
+    function selectRow(row) {
+      hitRows.forEach(function (r) {
+        r.classList.toggle("is-selected", r === row);
+      });
+      const text = row.getAttribute("data-insight");
+      if (text) insightEl.textContent = text;
+    }
+
+    hitRows.forEach(function (row) {
+      row.addEventListener("mouseenter", function () { selectRow(row); });
+      row.addEventListener("focus", function () { selectRow(row); });
+      row.addEventListener("click", function () { selectRow(row); });
+      row.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectRow(row);
+        }
+      });
+    });
+
+    container.appendChild(insightEl);
+  }
+
+  /* Render 2-column high-legibility interactive charts + native HTML verification strip */
   function renderVizDashboard() {
     if (!els.vizGrid) return;
     const cards = [
       {
         title: "示波器程控自动化提效",
         sub: "晶晨半导体 DisplayHDR-CTS：人工调机 vs 程控采集",
-        svg: charts.buildOscilloscopeChart()
+        svg: charts.buildOscilloscopeChart(),
+        defaultInsight: "VISA/SCPI 程控改造：C++/Python 一键校准并多次采集对齐取平均降噪，耗时压至约 3 分钟（-85%），重复偏差 < 8%。"
       },
       {
         title: "LLM 双层评测定位执行瓶颈",
-        sub: "90 / 336 条用例实测执行层准确率 → 约束兜底",
-        svg: charts.buildLlmEvalChart()
-      },
-      {
-        title: "工程验证与缺陷闭环规模",
-        sub: "分栏展示不同量级实测指标，避免轴压扁",
-        svg: charts.buildVerificationScaleChart()
+        sub: "90 / 336 条用例实测执行层准确率 → 规则与硬约束兜底",
+        svg: charts.buildLlmEvalChart(),
+        defaultInsight: "双层评测暴露瓶颈：在 90 / 336 条标注用例上横向评测 Qwen、GLM、DeepSeek，语义看似理解但真实路网执行层准确率仅 15%–36%。"
       }
     ];
     const frag = document.createDocumentFragment();
@@ -587,9 +736,37 @@
       box.appendChild(createEl("h3", "viz-card-title", c.title));
       box.appendChild(createEl("p", "viz-card-sub", c.sub));
       box.appendChild(c.svg);
+      attachChartInsights(c.svg, box, c.defaultInsight);
       frag.appendChild(box);
     });
     els.vizGrid.replaceChildren(frag);
+  }
+
+  function renderVizStrip() {
+    if (!els.vizStrip) return;
+    const items = [
+      { value: "75,240", unit: "局面", label: "《铲铲残局》双端逐事件差分（零偏差）", tone: "accent", caseId: "chancan" },
+      { value: "2,992", unit: "项", label: "LLM 路径规划测试（144 子测试）", tone: "teal", caseId: "llm-transit" },
+      { value: "223", unit: "张", label: "自动驾驶点云地图交付质检闭环", tone: "amber", caseId: "neolix" },
+      { value: "27", unit: "个", label: "海外 TV 显示模块框驱层缺陷闭环", tone: "muted", caseId: "amlogic-cts" }
+    ];
+    const frag = document.createDocumentFragment();
+    items.forEach(function (it) {
+      const btn = createEl("button", "viz-strip-item");
+      btn.type = "button";
+      btn.setAttribute("data-tone", it.tone);
+      btn.setAttribute("aria-label", it.value + " " + it.unit + "，" + it.label + "，点击查看详情");
+
+      const valEl = createEl("span", "viz-strip-val", it.value + " ");
+      valEl.appendChild(createEl("span", "viz-strip-unit", it.unit));
+      btn.appendChild(valEl);
+      btn.appendChild(createEl("span", "viz-strip-label", it.label));
+      btn.addEventListener("click", function () {
+        openCaseModal(it.caseId, btn);
+      });
+      frag.appendChild(btn);
+    });
+    els.vizStrip.replaceChildren(frag);
   }
 
   /* Render Skills Matrix */
@@ -720,7 +897,6 @@
     });
 
     els.intentChips.forEach(function (chip) {
-      chip.prepend(charts.buildIcon("arrowRight"));
       chip.addEventListener("click", function () {
         const key = chip.getAttribute("data-intent");
         if (key && data.intents[key]) {
@@ -755,6 +931,14 @@
         } else if (els.modalRoot && !els.modalRoot.hidden) {
           closeModal();
         }
+        return;
+      }
+      if (event.key === "Tab") {
+        if (els.lightboxRoot && !els.lightboxRoot.hidden) {
+          trapFocus(els.lightboxRoot, event);
+        } else if (els.modalRoot && !els.modalRoot.hidden) {
+          trapFocus(els.modalDialog, event);
+        }
       }
     });
   }
@@ -763,10 +947,12 @@
   renderProjects();
   renderInternships();
   renderVizDashboard();
+  renderVizStrip();
   renderSkills();
   renderEducation();
   renderGaming();
   renderFooterIntents();
   bindEvents();
   initScrollProgress();
+  initScrollSpy();
 })();

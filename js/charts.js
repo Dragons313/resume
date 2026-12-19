@@ -26,87 +26,104 @@
     });
   }
 
-  /* 1. 晶晨示波器程控耗时对比图（0 起点水平柱状图，色盲安全配色） */
+  /* 1. 晶晨示波器程控耗时对比图（宽幅 500×186，0 起点，支持悬停/点击解读） */
   function buildOscilloscopeChart() {
-    const svg = makeRoot(420, 176, "示波器单块面板测试耗时对比：人工约 20 分钟，程控自动化约 3 分钟，缩短约 85%");
+    const svg = makeRoot(500, 186, "示波器单块面板测试耗时对比：人工约 20 分钟，程控自动化约 3 分钟，缩短约 85%");
     // Axis gridlines from 0 to 20 min
     [0, 5, 10, 15, 20].forEach(function (val) {
-      const x = 96 + (val / 20) * 260;
-      svg.appendChild(svgEl("line", { x1: x, y1: 24, x2: x, y2: 132, class: "viz-grid" }));
-      svg.appendChild(svgEl("text", { x: x, y: 152, "text-anchor": "middle", class: "viz-axis" }, val + " 分"));
+      const x = 108 + (val / 20) * 304;
+      svg.appendChild(svgEl("line", { x1: x, y1: 22, x2: x, y2: 140, class: "viz-axis-grid" }));
+      svg.appendChild(svgEl("text", { x: x, y: 162, "text-anchor": "middle", class: "viz-axis" }, val + " 分"));
     });
     // Baseline x=0
-    svg.appendChild(svgEl("line", { x1: 96, y1: 24, x2: 96, y2: 132, class: "viz-axis-line" }));
+    svg.appendChild(svgEl("line", { x1: 108, y1: 22, x2: 108, y2: 140, class: "viz-axis-line" }));
 
     // Row 1: Manual (20 min)
-    svg.appendChild(svgEl("text", { x: 86, y: 54, "text-anchor": "end", class: "viz-label" }, "人工调机"));
-    svg.appendChild(svgEl("rect", { x: 96, y: 36, width: 260, height: 28, rx: 6, class: "viz-bar-muted" }));
-    svg.appendChild(svgEl("text", { x: 364, y: 55, class: "viz-value" }, "20 分钟"));
+    const manualGroup = svgEl("g", {
+      class: "viz-hit-row",
+      tabindex: 0,
+      role: "button",
+      "data-insight": "人工调机基准：DisplayHDR-CTS 面板测试需逐项手动校准 Profile、触发与时基，单块面板约 20 分钟。",
+      "aria-label": "人工调机约 20 分钟，点击查看说明"
+    });
+    manualGroup.appendChild(svgEl("rect", { x: 8, y: 28, width: 484, height: 48, rx: 8, class: "viz-hit-area" }));
+    manualGroup.appendChild(svgEl("text", { x: 96, y: 57, "text-anchor": "end", class: "viz-label" }, "人工调机"));
+    manualGroup.appendChild(svgEl("rect", { x: 108, y: 36, width: 304, height: 32, rx: 6, class: "viz-bar-muted" }));
+    manualGroup.appendChild(svgEl("text", { x: 422, y: 57, class: "viz-value" }, "20 分钟"));
+    svg.appendChild(manualGroup);
 
     // Row 2: Automated (3 min)
-    svg.appendChild(svgEl("text", { x: 86, y: 106, "text-anchor": "end", class: "viz-label" }, "程控自动化"));
-    svg.appendChild(svgEl("rect", { x: 96, y: 88, width: 39, height: 28, rx: 6, class: "viz-bar-teal" }));
-    svg.appendChild(svgEl("text", { x: 145, y: 107, class: "viz-value-teal" }, "3 分钟（-85%，偏差 < 8%）"));
+    const autoGroup = svgEl("g", {
+      class: "viz-hit-row is-selected",
+      tabindex: 0,
+      role: "button",
+      "data-insight": "VISA/SCPI 程控改造：C++/Python 一键校准并多次采集对齐取平均降噪，耗时压至约 3 分钟（-85%），重复偏差 < 8%。",
+      "aria-label": "程控自动化约 3 分钟，缩短 85%，偏差小于 8%，点击查看说明"
+    });
+    autoGroup.appendChild(svgEl("rect", { x: 8, y: 84, width: 484, height: 48, rx: 8, class: "viz-hit-area" }));
+    autoGroup.appendChild(svgEl("text", { x: 96, y: 113, "text-anchor": "end", class: "viz-label" }, "程控自动化"));
+    autoGroup.appendChild(svgEl("rect", { x: 108, y: 92, width: 45.6, height: 32, rx: 6, class: "viz-bar-teal" }));
+    autoGroup.appendChild(svgEl("text", { x: 165, y: 113, class: "viz-value-teal" }, "3 分钟（-85%，偏差 < 8%）"));
+    svg.appendChild(autoGroup);
 
-    svg.appendChild(svgEl("text", { x: 96, y: 170, class: "viz-caption" }, "坐标起点 0 分钟，依据 DisplayHDR-CTS 实际落地记录"));
+    svg.appendChild(svgEl("text", { x: 108, y: 180, class: "viz-caption" }, "坐标起点 0 分钟 · 依据 DisplayHDR-CTS 实际落地记录"));
     return svg;
   }
 
-  /* 2. LLM 三模型直接生成执行层准确率范围图（0-100% 标尺，诚实区间标注） */
+  /* 2. LLM 三模型直接生成执行层准确率范围图（宽幅 500×186，0-100% 标尺，支持悬停/点击解读） */
   function buildLlmEvalChart() {
-    const svg = makeRoot(420, 184, "LLM 直接生成路线在双层评测中的执行层准确率仅 15% 至 36%，随后改为规则优先与硬约束兜底");
+    const svg = makeRoot(500, 186, "LLM 直接生成路线在双层评测中的执行层准确率仅 15% 至 36%，随后改为规则优先与硬约束兜底");
     // 0-100% gridlines
     [0, 25, 50, 75, 100].forEach(function (pct) {
-      const x = 96 + (pct / 100) * 288;
-      svg.appendChild(svgEl("line", { x1: x, y1: 24, x2: x, y2: 136, class: "viz-grid" }));
-      svg.appendChild(svgEl("text", { x: x, y: 155, "text-anchor": "middle", class: "viz-axis" }, pct + "%"));
+      const x = 98 + (pct / 100) * 356;
+      svg.appendChild(svgEl("line", { x1: x, y1: 22, x2: x, y2: 140, class: "viz-axis-grid" }));
+      svg.appendChild(svgEl("text", { x: x, y: 162, "text-anchor": "middle", class: "viz-axis" }, pct + "%"));
     });
-    svg.appendChild(svgEl("line", { x1: 96, y1: 24, x2: 96, y2: 136, class: "viz-axis-line" }));
+    svg.appendChild(svgEl("line", { x1: 98, y1: 22, x2: 98, y2: 140, class: "viz-axis-line" }));
 
-    // Row 1: 90/336 cases coverage note -> Direct LLM execution range 15% - 36%
-    svg.appendChild(svgEl("text", { x: 86, y: 54, "text-anchor": "end", class: "viz-label" }, "直接生成"));
-    // Full 100% faint track with honest amber range span (15%-36%)
-    svg.appendChild(svgEl("rect", { x: 96, y: 38, width: 288, height: 22, rx: 6, class: "viz-track" }));
-    const x15 = 96 + 0.15 * 288;
-    const x36 = 96 + 0.36 * 288;
-    svg.appendChild(svgEl("rect", { x: x15, y: 36, width: x36 - x15, height: 26, rx: 6, class: "viz-bar-amber" }));
-    svg.appendChild(svgEl("text", { x: x36 + 10, y: 54, class: "viz-value-amber" }, "执行层 15%–36%（3 模型实测）"));
+    // Row 1: Direct LLM execution range 15% - 36%
+    const x15 = 98 + 0.15 * 356;
+    const x36 = 98 + 0.36 * 356;
+    const directGroup = svgEl("g", {
+      class: "viz-hit-row is-selected",
+      tabindex: 0,
+      role: "button",
+      "data-insight": "双层评测暴露瓶颈：在 90 / 336 条标注用例上横向评测 Qwen、GLM、DeepSeek，语义看似理解但真实路网执行层准确率仅 15%–36%。",
+      "aria-label": "直接生成执行层准确率 15% 至 36%，点击查看说明"
+    });
+    directGroup.appendChild(svgEl("rect", { x: 8, y: 28, width: 484, height: 48, rx: 8, class: "viz-hit-area" }));
+    directGroup.appendChild(svgEl("text", { x: 86, y: 57, "text-anchor": "end", class: "viz-label" }, "直接生成"));
+    directGroup.appendChild(svgEl("rect", { x: 98, y: 40, width: 356, height: 24, rx: 6, class: "viz-track" }));
+    directGroup.appendChild(svgEl("rect", { x: x15, y: 36, width: x36 - x15, height: 32, rx: 6, class: "viz-bar-amber" }));
+    directGroup.appendChild(svgEl("text", { x: x36 + 12, y: 57, class: "viz-value-amber" }, "执行层 15%–36%（3 模型实测）"));
+    svg.appendChild(directGroup);
 
     // Row 2: Hard-constraint fallback pipeline bar
-    svg.appendChild(svgEl("text", { x: 86, y: 108, "text-anchor": "end", class: "viz-label" }, "改造方案"));
-    svg.appendChild(svgEl("rect", { x: 96, y: 90, width: 138, height: 28, rx: 6, class: "viz-bar-accent" }));
-    svg.appendChild(svgEl("text", { x: 165, y: 109, "text-anchor": "middle", class: "viz-inbar" }, "规则优先解析"));
-    svg.appendChild(svgEl("rect", { x: 242, y: 90, width: 142, height: 28, rx: 6, class: "viz-bar-teal" }));
-    svg.appendChild(svgEl("text", { x: 313, y: 109, "text-anchor": "middle", class: "viz-inbar" }, "硬约束校验兜底"));
-
-    svg.appendChild(svgEl("text", { x: 96, y: 173, class: "viz-caption" }, "标注集：90 条 / 336 条用例，横向评测 Qwen、GLM、DeepSeek"));
-    return svg;
-  }
-
-  /* 3. 工程验证与质检规模分栏图（避免 75,240 与 27 量级悬殊在同一线性轴压扁小值） */
-  function buildVerificationScaleChart() {
-    const svg = makeRoot(420, 184, "工程验证与缺陷闭环规模：75,240 双端差分局面、2,992 自动化测试、223 张点云地图、27 个显示缺陷");
-    const items = [
-      { y: 18, num: "75,240", unit: "局面", label: "《铲铲残局》双端逐事件差分（零偏差）", cls: "viz-chip-accent", barW: 196 },
-      { y: 60, num: "2,992", unit: "项", label: "LLM 路径规划自动化测试（含 144 子测试）", cls: "viz-chip-teal", barW: 146 },
-      { y: 102, num: "223", unit: "张", label: "自动驾驶点云地图交付质检闭环", cls: "viz-chip-amber", barW: 98 },
-      { y: 144, num: "27", unit: "个", label: "海外 TV 显示模块框驱层缺陷闭环", cls: "viz-chip-muted", barW: 54 }
-    ];
-    items.forEach(function (it) {
-      svg.appendChild(svgEl("rect", { x: 10, y: it.y, width: 400, height: 32, rx: 8, class: "viz-row-card" }));
-      svg.appendChild(svgEl("rect", { x: 18, y: it.y + 8, width: 6, height: 16, rx: 3, class: it.cls }));
-      svg.appendChild(svgEl("text", { x: 34, y: it.y + 21, class: "viz-row-num" }, it.num + " " + it.unit));
-      svg.appendChild(svgEl("text", { x: 142, y: it.y + 21, class: "viz-row-label" }, it.label));
+    const fixGroup = svgEl("g", {
+      class: "viz-hit-row",
+      tabindex: 0,
+      role: "button",
+      "data-insight": "工程兜底改造：改为规则优先解析结构化约束 + 硬约束校验器拦截不合法路线，配合 2,992 项回归与快照漂移检查稳住输出。",
+      "aria-label": "改造方案为规则优先解析加硬约束校验兜底，点击查看说明"
     });
+    fixGroup.appendChild(svgEl("rect", { x: 8, y: 84, width: 484, height: 48, rx: 8, class: "viz-hit-area" }));
+    fixGroup.appendChild(svgEl("text", { x: 86, y: 113, "text-anchor": "end", class: "viz-label" }, "改造方案"));
+    fixGroup.appendChild(svgEl("rect", { x: 98, y: 92, width: 172, height: 32, rx: 6, class: "viz-bar-accent" }));
+    fixGroup.appendChild(svgEl("text", { x: 184, y: 113, "text-anchor": "middle", class: "viz-inbar" }, "规则优先解析"));
+    fixGroup.appendChild(svgEl("rect", { x: 282, y: 92, width: 172, height: 32, rx: 6, class: "viz-bar-teal" }));
+    fixGroup.appendChild(svgEl("text", { x: 368, y: 113, "text-anchor": "middle", class: "viz-inbar" }, "硬约束校验兜底"));
+    svg.appendChild(fixGroup);
+
+    svg.appendChild(svgEl("text", { x: 98, y: 180, class: "viz-caption" }, "标注集：90 条 / 336 条用例 · 横向评测 Qwen / GLM / DeepSeek"));
     return svg;
   }
 
-  /* 4. 游戏深度时长对比条（泰拉瑞亚 900+h vs 饥荒 800+h，0 起点） */
+  /* 3. 游戏深度时长对比条（泰拉瑞亚 900+h vs 饥荒 800+h，0 起点） */
   function buildGamingBarsSvg() {
     const svg = makeRoot(520, 122, "核心单品游玩时长对比：泰拉瑞亚 900+ 小时，饥荒 800+ 小时");
     [0, 250, 500, 750, 1000].forEach(function (h) {
       const x = 92 + (h / 1000) * 336;
-      svg.appendChild(svgEl("line", { x1: x, y1: 14, x2: x, y2: 92, class: "viz-grid" }));
+      svg.appendChild(svgEl("line", { x1: x, y1: 14, x2: x, y2: 92, class: "viz-axis-grid" }));
       svg.appendChild(svgEl("text", { x: x, y: 112, "text-anchor": "middle", class: "viz-axis" }, h + " h"));
     });
     svg.appendChild(svgEl("line", { x1: 92, y1: 14, x2: 92, y2: 92, class: "viz-axis-line" }));
@@ -246,10 +263,6 @@
       close: [
         ["path", { d: "M18 6L6 18M6 6l12 12" }]
       ],
-      zoom: [
-        ["circle", { cx: 11, cy: 11, r: 7 }],
-        ["path", { d: "M21 21l-4.35-4.35M11 8v6M8 11h6" }]
-      ],
       copy: [
         ["rect", { x: 9, y: 9, width: 11, height: 11, rx: 2 }],
         ["path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" }]
@@ -257,15 +270,12 @@
       external: [
         ["path", { d: "M14 3h7v7M10 14L21 3M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" }]
       ],
-      arrowRight: [
-        ["path", { d: "M5 12h14M13 6l6 6-6 6" }]
-      ],
       print: [
         ["path", { d: "M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" }],
         ["rect", { x: 6, y: 14, width: 12, height: 7, rx: 1 }]
       ]
     };
-    const spec = paths[name] || paths.arrowRight;
+    const spec = paths[name] || paths.external;
     spec.forEach(function (pair) {
       svg.appendChild(svgEl(pair[0], pair[1]));
     });
@@ -275,7 +285,6 @@
   window.PORTFOLIO_CHARTS = {
     buildOscilloscopeChart: buildOscilloscopeChart,
     buildLlmEvalChart: buildLlmEvalChart,
-    buildVerificationScaleChart: buildVerificationScaleChart,
     buildGamingBarsSvg: buildGamingBarsSvg,
     buildTransitArchSvg: buildTransitArchSvg,
     buildSpringBootArchSvg: buildSpringBootArchSvg,
