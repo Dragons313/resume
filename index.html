@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>于滔｜AI 应用开发实习简历</title>
+  <meta name="description" content="于滔，28 届计算机科学与技术硕士在读。提供 AI 应用开发、后端与 C++、测试开发、游戏策划与原型四个视角的在线简历与项目经历。">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top">于滔</a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a id="nav-experience-link" href="#projects">经历</a>
+        <a href="#skills">技能</a>
+        <a href="#education">教育</a>
+        <a href="#contact">联系</a>
+        <button id="btn-print" class="btn btn--primary btn--small" type="button">打印 PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero" aria-labelledby="hero-name">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-identity">
+            <h1 id="hero-name" class="hero-name">于滔</h1>
+            <p id="hero-role-title" class="hero-role-title">求职意向：AI 应用开发实习生</p>
+            <p id="hero-summary" class="hero-summary">做大模型应用习惯先把问题测清楚再改方案：拆分语义识别与执行正确性双层指标，用规则优先解析、硬约束校验与自动化回归稳住模型输出。</p>
+            <div id="hero-meta" class="hero-meta-list">
+              <span>28 届计算机硕士在读</span>
+              <span>籍贯长沙</span>
+              <span>可实习 6 个月，每周 5 天，一周内到岗</span>
+            </div>
+          </div>
+
+          <div class="hero-actions no-print">
+            <button id="btn-copy-link" class="btn btn--secondary" type="button">复制当前方向链接</button>
+          </div>
+        </div>
+
+        <div class="track-switcher-wrap no-print">
+          <div class="track-switcher" role="tablist" aria-label="切换求职方向视角">
+            <button class="track-tab" type="button" role="tab" id="tab-ai" data-role-tab="ai" aria-selected="true" aria-controls="role-content" tabindex="0">AI 应用开发</button>
+            <button class="track-tab" type="button" role="tab" id="tab-backend" data-role-tab="backend" aria-selected="false" aria-controls="role-content" tabindex="-1">后端与 C++</button>
+            <button class="track-tab" type="button" role="tab" id="tab-qa" data-role-tab="qa" aria-selected="false" aria-controls="role-content" tabindex="-1">测试开发</button>
+            <button class="track-tab" type="button" role="tab" id="tab-game" data-role-tab="game" aria-selected="false" aria-controls="role-content" tabindex="-1">游戏策划与原型</button>
+          </div>
+        </div>
+
+        <div id="metric-rail" class="metric-rail" aria-label="核心成果指标">
+          <div class="metric-item">
+            <div class="metric-value">2,992</div>
+            <div class="metric-label">LLM 路径规划自动化测试与快照检查</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">75,240</div>
+            <div class="metric-label">自走棋双端差分逐事件零偏差局面</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">20→3<span class="metric-unit">分钟</span></div>
+            <div class="metric-label">示波器程控单块面板测试耗时</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">389<span class="metric-unit">题</span></div>
+            <div class="metric-label">LeetCode 189 与 AcWing 200 积累</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="role-content" role="tabpanel" aria-live="polite">
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="projects-heading" class="section-title">核心项目</h2>
+            <p class="section-note">覆盖大模型出行路径规划评测改造与确定性自走棋双端求解验证。</p>
+          </div>
+          <div class="entry-list">
+            <article class="entry-row">
+              <div class="entry-meta">
+                <span class="entry-period">2025.09 至今</span>
+                <span class="entry-role">核心开发</span>
+              </div>
+              <div class="entry-body">
+                <div class="entry-head">
+                  <h3 class="entry-title">LLM + 响应式公交个性化路径规划系统</h3>
+                </div>
+                <p class="entry-stack">Python、PyTorch、Qwen / GLM / DeepSeek、GTFS、TOPSIS</p>
+                <ul class="entry-points">
+                  <li>将乘客口语化出行偏好（如“不想爬坡”“少换乘”）转成路网权重，结合 GTFS 数据和 TOPSIS 排序生成可执行公交方案。</li>
+                  <li>把评测拆为语义识别和执行正确性两层，构建 90 条和 336 条两套标注用例横向对比三个模型，测出执行层准确率仅 15% 至 36%，据此改为规则优先解析配合硬约束校验兜底。</li>
+                  <li>搭建 2,992 项自动化测试（含 144 个子测试）和快照漂移检查，并在 6,446 个站点、421,960 条连接的完整公交路网上运行 36 组配置实验，留存超时与失败样本用于定位推理和检索瓶颈。</li>
+                </ul>
+              </div>
+            </article>
+            <article class="entry-row">
+              <div class="entry-meta">
+                <span class="entry-period">2026.10 至 2026.11</span>
+                <span class="entry-role">光子高校共创训练营 独立完成</span>
+              </div>
+              <div class="entry-body">
+                <div class="entry-head">
+                  <h3 class="entry-title">《铲铲残局》自走棋求解器与跨端原型系统</h3>
+                  <a class="entry-link" href="https://gitee.com/wanyi-ship/turn-based-strategy-mini-games" target="_blank" rel="noopener noreferrer">Gitee 开源仓库</a>
+                </div>
+                <p class="entry-stack">Python、JavaScript、Canvas、微信小游戏</p>
+                <ul class="entry-points">
+                  <li>用 Python 编写确定性状态求解器，可在约 1 秒内枚举单题全部 9,240 种布阵，定量核对关卡难度与可行解法数量。</li>
+                  <li>编写双端差分测试脚本，在 75,240 个局面上逐事件核对 Python 求解器与 JS/微信端战斗日志，确保逻辑零偏差。</li>
+                  <li>建立网页端 9 组与微信端 18 项回归检查（覆盖两种画布尺寸），体验版 0.9.1（约 895KB）上传后按试玩反馈迭代三轮。</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="internships" class="section section--paper-2" aria-labelledby="internships-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="internships-heading" class="section-title">实习经历</h2>
+            <p class="section-note">软硬件自动化工具研发、Android/Linux 显示层排障与点云地图质检闭环。</p>
+          </div>
+          <div class="entry-list">
+            <article class="entry-row">
+              <div class="entry-meta">
+                <span class="entry-period">2026.06 至 2026.09</span>
+                <span class="entry-role">软件开发实习生（SW）</span>
+              </div>
+              <div class="entry-body">
+                <div class="entry-head">
+                  <h3 class="entry-title">晶晨半导体（amlogic）</h3>
+                </div>
+                <p class="entry-stack">C++、Python、Shell、VISA/SCPI、Android/Linux 显示框架</p>
+                <ul class="entry-points">
+                  <li>独立开发 DisplayHDR-CTS 面板响应时间自动化测试程序，通过 VISA/SCPI 协议程控示波器，将设备连接、Profile 与电压校准、垂直档位、触发和时基配置做成一键流程。</li>
+                  <li>设计多次采集、波形对齐再取平均的降噪算法，自动计算 GtG、尾部稳定性、过冲和 CSF 指标并判定达标；单块面板测试耗时从约 20 分钟压至约 3 分钟，重复测试偏差控制在 8% 以内。</li>
+                  <li>参与海外 TV 项目 LCD、Pixel、HDR 显示模块功能测试与调试，沿 Android/Linux 框架层追查到驱动层定位根因并累计闭环 27 个显示缺陷；另编写日志分析与代码提交统计脚本并完成 OSD 测试。</li>
+                </ul>
+              </div>
+            </article>
+            <article class="entry-row">
+              <div class="entry-meta">
+                <span class="entry-period">2025.05 至 2025.08</span>
+                <span class="entry-role">自动驾驶部门 点云工程师</span>
+              </div>
+              <div class="entry-body">
+                <div class="entry-head">
+                  <h3 class="entry-title">新石器慧通（北京）科技有限公司</h3>
+                </div>
+                <p class="entry-stack">点云地图质检、问题分类规范、缺陷闭环</p>
+                <ul class="entry-points">
+                  <li>负责无人车点云地图的数据质检与异常排查，重点核查隧道、桥梁、旷野等高风险场景的点云分层、重影、缺失等缺陷并判断建图或定位环节归因。</li>
+                  <li>针对早期验收尺度不统一与返工问题，梳理制定点云地图交付质检标准与问题分类规范，统一团队判错口径。</li>
+                  <li>全程跟进缺陷从提单反馈、研发修复到复检闭环，累计完成 223 张点云地图质检交付。</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="skills-heading" class="section-title">专业技能</h2>
+          <p class="section-note">按当前所选求职方向组织的工程栈与验证能力。</p>
+        </div>
+        <table class="ledger-table">
+          <tbody id="skills-body">
+            <tr>
+              <th scope="row">大模型应用</th>
+              <td>熟悉 LLM 需求解析、提示词调优、多模型对比评测与约束兜底，用 PyTorch 复现过 Transformer。</td>
+            </tr>
+            <tr>
+              <th scope="row">开发语言</th>
+              <td>常用 Python 和 C/C++，熟悉 Java、JavaScript、SQL，能独立编写算法原型、评测脚本与工具。</td>
+            </tr>
+            <tr>
+              <th scope="row">评测与测试</th>
+              <td>擅长为输出不稳定的系统构建双层评测集、快照回归、差分测试和大规模路网实验，排查性能瓶颈。</td>
+            </tr>
+            <tr>
+              <th scope="row">环境与算法</th>
+              <td>熟悉 Linux 命令、Shell、Git 与 Docker 基础，LeetCode 189 题、AcWing 200 题，竞赛基础扎实。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section section--compact section--paper-2" aria-labelledby="advantage-heading">
+      <div class="container advantage-grid">
+        <h2 id="advantage-heading" class="section-title">个人优势</h2>
+        <p id="advantage-text" class="advantage-text">做大模型应用时习惯先把问题测清楚再改方案，遇到模型输出不稳定会先拆评测集量化各环节错误率，再结合规则解析、硬约束校验和自动化回归稳住结果。平时写代码偏工程落地，具备 C++ 与 Python 独立开发工具、求解器和多层代码排查根因的经验，拿过 CCPC 广西省赛银牌、蓝桥杯省一与数学建模省一。</p>
+      </div>
+    </section>
+
+    <section id="education" class="section" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="education-heading" class="section-title">教育经历</h2>
+          <p class="section-note">本科与硕士均为计算机科学与技术专业。</p>
+        </div>
+        <div class="entry-list">
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-period">2025 至 2028</span>
+              <span class="entry-role">计算机科学与技术 硕士</span>
+            </div>
+            <div class="entry-body">
+              <div class="entry-head">
+                <h3 class="entry-title">桂林理工大学</h3>
+              </div>
+              <ul class="entry-points">
+                <li>研究方向：LLM 出行需求解析与公交推荐，涉及规则解析、约束校验、多目标排序与模型评测。</li>
+                <li>竞赛与实践：CCPC 广西省赛银牌、蓝桥杯省一；PyTorch 复现 Transformer；腾讯游戏客户端训练营、光子高校共创训练营（游戏策划方向）。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-period">2020 至 2024</span>
+              <span class="entry-role">计算机科学与技术 本科</span>
+            </div>
+            <div class="entry-body">
+              <div class="entry-head">
+                <h3 class="entry-title">西安建筑科技大学</h3>
+              </div>
+              <ul class="entry-points">
+                <li>学业成绩：GPA 3.7/5.0，专业排名 15/135，连续两年校级三等奖学金，数学建模省级一等奖。</li>
+                <li>主修课程：数据结构、操作系统、计算机网络、数据库原理、软件工程、计算机组成原理。</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="campus" class="section section--compact" aria-labelledby="campus-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="campus-heading" class="section-title">社团经历</h2>
+          <p class="section-note">算法竞赛组织、文档沉淀与跨团队协作。</p>
+        </div>
+        <div id="campus-list" class="entry-list">
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-period">2020.09 至 2023.05</span>
+              <span class="entry-role">主席</span>
+            </div>
+            <div class="entry-body">
+              <div class="entry-head">
+                <h3 class="entry-title">学生会院级（计算机科协）</h3>
+              </div>
+              <p class="entry-paragraph">统筹院级计算机科协日常事务，负责算法竞赛与编程马拉松赛前培训，带队编写技术文档与竞赛指南。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 id="contact-heading" class="footer-heading">联系方式</h2>
+          <p class="footer-copy">28 届硕士在读，可实习 6 个月、每周 5 天，一周内到岗。欢迎通过邮件联系或查阅开源作品仓库。</p>
+          <div class="contact-row">
+            <a class="contact-email" href="mailto:neutronship@qq.com">neutronship@qq.com</a>
+            <button id="btn-copy-email" class="btn btn--secondary btn--small no-print" type="button">复制邮箱</button>
+          </div>
+          <div class="contact-row">
+            <a href="https://gitee.com/wanyi-ship/turn-based-strategy-mini-games" target="_blank" rel="noopener noreferrer">gitee.com/wanyi-ship/turn-based-strategy-mini-games</a>
+          </div>
+          <p class="contact-note">公开页面已隐藏手机号；如需电话联系，请在邮件中告知。</p>
+        </div>
+
+        <div class="share-panel no-print">
+          <p class="share-panel-title">多方向直达链接</p>
+          <ul class="share-list">
+            <li class="share-item">
+              <a href="?role=ai" data-share-role="ai">AI 应用开发实习</a>
+              <span class="share-param">?role=ai</span>
+            </li>
+            <li class="share-item">
+              <a href="?role=backend" data-share-role="backend">后端开发与 C++ 实习</a>
+              <span class="share-param">?role=backend</span>
+            </li>
+            <li class="share-item">
+              <a href="?role=qa" data-share-role="qa">测试开发实习</a>
+              <span class="share-param">?role=qa</span>
+            </li>
+            <li class="share-item">
+              <a href="?role=game" data-share-role="game">游戏策划与原型</a>
+              <span class="share-param">?role=game</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-base">
+        <span>于滔 个人简历页</span>
+        <span>纯静态构建，支持打印为 A4 PDF</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/resume-data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
