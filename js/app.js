@@ -10,7 +10,6 @@
   const els = {
     roleTitle: document.getElementById("hero-role-title"),
     heroSummary: document.getElementById("hero-summary"),
-    heroMeta: document.getElementById("hero-meta"),
     metricRail: document.getElementById("metric-rail"),
     roleContent: document.getElementById("role-content"),
     skillsBody: document.getElementById("skills-body"),
@@ -70,15 +69,19 @@
   }
 
   async function copyText(text) {
+    if (!text) return false;
     if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_err) {
+        // Fallback to hidden textarea copy when clipboard API is rejected
+      }
     }
     const ta = document.createElement("textarea");
     ta.value = text;
     ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.left = "-9999px";
+    ta.className = "copy-buffer";
     document.body.appendChild(ta);
     ta.select();
     let ok = false;
@@ -88,6 +91,23 @@
       document.body.removeChild(ta);
     }
     return ok;
+  }
+
+  function bindCopyButton(button, getText, successLabel, failLabel) {
+    if (!button) return;
+    const defaultLabel = button.textContent.trim();
+    button.addEventListener("click", async function () {
+      try {
+        const ok = await copyText(getText());
+        showCopiedFeedback(button, ok ? successLabel : failLabel, defaultLabel);
+      } catch (_err) {
+        showCopiedFeedback(button, failLabel, defaultLabel);
+      }
+    });
+  }
+
+  function isSafeHttpUrl(url) {
+    return typeof url === "string" && /^https?:\/\//i.test(url);
   }
 
   function buildShareUrl(roleKey) {
@@ -122,7 +142,7 @@
       const body = createEl("div", "entry-body");
       const head = createEl("div", "entry-head");
       head.appendChild(createEl("h3", "entry-title", item.title));
-      if (item.link && item.link.url) {
+      if (item.link && isSafeHttpUrl(item.link.url)) {
         const a = createEl("a", "entry-link", item.link.label);
         a.href = item.link.url;
         a.target = "_blank";
@@ -198,7 +218,7 @@
 
   function renderCampus(roleKey) {
     if (!els.campusList) return;
-    els.campusList.innerHTML = "";
+    els.campusList.replaceChildren();
     const items = roleKey === "game"
       ? data.campusCommon.concat(data.campusGameExtra)
       : data.campusCommon;
@@ -230,7 +250,7 @@
 
     // Update metric rail
     if (els.metricRail) {
-      els.metricRail.innerHTML = "";
+      els.metricRail.replaceChildren();
       role.highlights.forEach(function (h) {
         const item = createEl("div", "metric-item");
         const val = createEl("div", "metric-value", h.value);
@@ -252,7 +272,8 @@
 
     // Update main dynamic sections
     if (els.roleContent) {
-      els.roleContent.innerHTML = "";
+      els.roleContent.setAttribute("aria-labelledby", "tab-" + role.key);
+      els.roleContent.replaceChildren();
       role.sectionsOrder.forEach(function (sectionKey, idx) {
         const paperAlt = idx % 2 === 1;
         if (sectionKey === "projects") {
@@ -279,7 +300,7 @@
 
     // Update skills table
     if (els.skillsBody) {
-      els.skillsBody.innerHTML = "";
+      els.skillsBody.replaceChildren();
       role.skills.forEach(function (s) {
         const tr = document.createElement("tr");
         const th = document.createElement("th");
@@ -301,14 +322,22 @@
     renderCampus(role.key);
 
     // Sync URL without reloading
-    if (options && options.updateUrl) {
+    const historyMode = (options && options.historyMode) || "none";
+    if (historyMode === "push" || historyMode === "replace") {
       try {
         const nextUrl = new URL(window.location.href);
         nextUrl.searchParams.set("role", role.key);
-        window.history.replaceState({ role: role.key }, "", nextUrl.toString());
+        if (historyMode === "push") {
+          window.history.pushState({ role: role.key }, "", nextUrl.toString());
+        } else {
+          window.history.replaceState({ role: role.key }, "", nextUrl.toString());
+        }
       } catch (_err) {
         // Ignore history restrictions on file:// origins
       }
+    }
+
+    if (options && options.announceSwitch) {
       announce("已切换至" + role.label + "方向");
     }
   }
@@ -318,7 +347,7 @@
     tab.addEventListener("click", function () {
       const targetRole = tab.getAttribute("data-role-tab");
       if (targetRole && validRoles.has(targetRole) && targetRole !== currentRoleKey) {
-        renderRole(targetRole, { updateUrl: true });
+        renderRole(targetRole, { historyMode: "push", announceSwitch: true });
       }
     });
 
@@ -339,8 +368,8 @@
         const nextTab = els.tabs[nextIndex];
         nextTab.focus();
         const nextRole = nextTab.getAttribute("data-role-tab");
-        if (nextRole && validRoles.has(nextRole)) {
-          renderRole(nextRole, { updateUrl: true });
+        if (nextRole && validRoles.has(nextRole) && nextRole !== currentRoleKey) {
+          renderRole(nextRole, { historyMode: "replace", announceSwitch: true });
         }
       }
     });
@@ -352,45 +381,35 @@
       const roleKey = link.getAttribute("data-share-role");
       if (roleKey && validRoles.has(roleKey)) {
         event.preventDefault();
-        renderRole(roleKey, { updateUrl: true });
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (roleKey !== currentRoleKey) {
+          renderRole(roleKey, { historyMode: "push", announceSwitch: true });
+        }
+        const reduceMotion = Boolean(
+          window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        );
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
       }
     });
   });
 
-  // Copy current role share link
-  if (els.copyLinkBtn) {
-    const defaultLabel = els.copyLinkBtn.textContent.trim();
-    els.copyLinkBtn.addEventListener("click", async function () {
-      try {
-        const ok = await copyText(buildShareUrl(currentRoleKey));
-        if (ok) {
-          showCopiedFeedback(els.copyLinkBtn, "已复制当前链接", defaultLabel);
-        } else {
-          showCopiedFeedback(els.copyLinkBtn, "请从地址栏复制", defaultLabel);
-        }
-      } catch (_err) {
-        showCopiedFeedback(els.copyLinkBtn, "请从地址栏复制", defaultLabel);
-      }
-    });
-  }
+  // Copy actions
+  bindCopyButton(
+    els.copyLinkBtn,
+    function () {
+      return buildShareUrl(currentRoleKey);
+    },
+    "已复制当前链接",
+    "请从地址栏复制"
+  );
 
-  // Copy email
-  if (els.copyEmailBtn) {
-    const defaultLabel = els.copyEmailBtn.textContent.trim();
-    els.copyEmailBtn.addEventListener("click", async function () {
-      try {
-        const ok = await copyText(data.profile.email);
-        if (ok) {
-          showCopiedFeedback(els.copyEmailBtn, "已复制邮箱", defaultLabel);
-        } else {
-          showCopiedFeedback(els.copyEmailBtn, "请手动复制邮箱", defaultLabel);
-        }
-      } catch (_err) {
-        showCopiedFeedback(els.copyEmailBtn, "请手动复制邮箱", defaultLabel);
-      }
-    });
-  }
+  bindCopyButton(
+    els.copyEmailBtn,
+    function () {
+      return data.profile && data.profile.email ? data.profile.email : "";
+    },
+    "已复制邮箱",
+    "请手动复制邮箱"
+  );
 
   // Print / export A4 PDF
   if (els.printBtn) {
@@ -403,10 +422,10 @@
   window.addEventListener("popstate", function () {
     const nextRole = resolveRoleFromUrl();
     if (nextRole !== currentRoleKey) {
-      renderRole(nextRole, { updateUrl: false });
+      renderRole(nextRole, { historyMode: "none", announceSwitch: false });
     }
   });
 
   // Initial render (respecting ?role= query parameter)
-  renderRole(currentRoleKey, { updateUrl: false });
+  renderRole(currentRoleKey, { historyMode: "none", announceSwitch: false });
 })();

@@ -34,7 +34,6 @@
   --space-xl: 36px;
   --space-2xl: 56px;
   --space-3xl: 88px;
-  --space-section: 120px;
 
   /* Type scale */
   --text-xs: 0.875rem;
@@ -44,6 +43,7 @@
   --text-title: 1.375rem;
   --text-section: clamp(1.75rem, 2.8vw, 2.5rem);
   --text-display: clamp(2.75rem, 5.2vw, 4rem);
+  --text-display-mobile: 2.375rem;
   --text-metric: clamp(1.625rem, 2.6vw, 2.125rem);
 
   /* Layout & geometry */
@@ -55,7 +55,7 @@
   --measure: 64ch;
   --col-meta: 220px;
   --control-height: 44px;
+  --control-height-sm: 36px;
   --nav-height: 64px;
-  --z-base: 1;
   --z-nav: 20;
 }

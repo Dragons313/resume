@@ -52,7 +52,6 @@ window.RESUME_DATA = {
     ai: {
       key: "ai",
       label: "AI 应用开发",
-      shortLabel: "AI 应用开发",
       pageTitle: "于滔｜AI 应用开发实习简历",
       targetTitle: "求职意向：AI 应用开发实习生",
       summary: "做大模型应用习惯先把问题测清楚再改方案：拆分语义识别与执行正确性双层指标，用规则优先解析、硬约束校验与自动化回归稳住模型输出。",
@@ -129,7 +128,6 @@ window.RESUME_DATA = {
     backend: {
       key: "backend",
       label: "后端与 C++",
-      shortLabel: "后端与 C++",
       pageTitle: "于滔｜后端开发 / C++ 实习简历",
       targetTitle: "求职意向：后端开发 / C++ 实习生",
       summary: "以 C/C++ 与 Python 为主力，熟悉 Java、Spring Boot、MySQL 联合索引调优与 Linux 底层排障，重视代码可验证性与自动化回归。",
@@ -216,7 +214,6 @@ window.RESUME_DATA = {
     qa: {
       key: "qa",
       label: "测试开发",
-      shortLabel: "测试开发",
       pageTitle: "于滔｜测试开发实习简历",
       targetTitle: "求职意向：测试开发实习生",
       summary: "习惯用工具和脚本替代重复测试：打通从示波器程控采集到指标判定的自动化链路，也实践过双端差分测试、快照漂移回归、硬约束校验与 LLM 输出评测。",
@@ -293,7 +290,6 @@ window.RESUME_DATA = {
     game: {
       key: "game",
       label: "游戏策划与原型",
-      shortLabel: "游戏策划与原型",
       pageTitle: "于滔｜游戏策划与原型简历",
       targetTitle: "求职意向：游戏策划 / 客户端原型实习生",
       summary: "深度体验多品类游戏，参与腾讯游戏客户端训练营与光子高校共创训练营（游戏策划方向），能独立完成玩法拆解、求解器数值核验、双端原型与试玩迭代。",
