@@ -1,79 +1,83 @@
-/* Yu Tao portfolio design tokens — Light Engineering Studio (default) & Dark Mode */
+/* Yu Tao portfolio design tokens v2.3 — Warm Paper Eye-Care (light default) & Low-Glare Charcoal (dark) */
 :root,
 [data-theme="light"] {
-  --color-bg: oklch(97.4% 0.008 250);
-  --color-surface: oklch(99.6% 0.002 250);
-  --color-surface-alt: oklch(94.8% 0.011 250);
-  --color-surface-hover: oklch(92.8% 0.014 252);
-  --color-ink: oklch(20% 0.024 258);
-  --color-ink-2: oklch(36% 0.02 258);
-  --color-muted: oklch(49% 0.018 255);
-  --color-border: oklch(88% 0.012 252);
-  --color-border-strong: oklch(78% 0.016 252);
+  --color-bg: oklch(96.8% 0.008 85);
+  --color-surface: oklch(99.1% 0.004 85);
+  --color-surface-alt: oklch(94.4% 0.01 85);
+  --color-surface-hover: oklch(92.2% 0.012 85);
+  --color-ink: oklch(23% 0.014 75);
+  --color-ink-2: oklch(37% 0.013 75);
+  --color-muted: oklch(52% 0.012 75);
+  --color-border: oklch(88% 0.011 82);
+  --color-border-strong: oklch(78% 0.014 80);
 
-  /* Colorblind-safe accent palette (blue / teal / amber) */
-  --color-accent: oklch(47% 0.2 262);
-  --color-accent-soft: oklch(94% 0.032 260);
-  --color-accent-ink: oklch(99% 0.003 250);
-  --color-teal: oklch(49% 0.1 182);
-  --color-teal-soft: oklch(94% 0.03 182);
-  --color-amber: oklch(52% 0.14 62);
-  --color-amber-soft: oklch(95% 0.04 75);
-  --color-danger: oklch(52% 0.17 26);
-  --color-danger-soft: oklch(95% 0.03 26);
+  /* Calm, low-saturation colorblind-safe accents (slate blue / muted teal / warm amber) */
+  --color-accent: oklch(45% 0.11 245);
+  --color-accent-hover: oklch(40% 0.115 245);
+  --color-accent-soft: oklch(93.8% 0.022 245);
+  --color-accent-ink: oklch(98.5% 0.004 85);
+  --color-teal: oklch(46% 0.085 178);
+  --color-teal-soft: oklch(93.8% 0.022 178);
+  --color-amber: oklch(52% 0.11 65);
+  --color-amber-soft: oklch(94.5% 0.028 75);
+  --color-danger: oklch(50% 0.13 28);
+  --color-danger-soft: oklch(94.5% 0.025 28);
 
   /* Charts & neutral bars */
-  --color-chart-muted: oklch(72% 0.016 252);
-  --color-chart-grid: oklch(91% 0.008 252);
+  --color-chart-muted: oklch(72% 0.012 82);
+  --color-chart-grid: oklch(90% 0.009 84);
 
-  /* Elevation & overlays */
-  --shadow-sm: 0 2px 8px oklch(20% 0.03 258 / 0.06);
-  --shadow-md: 0 10px 28px oklch(20% 0.03 258 / 0.1);
-  --shadow-lg: 0 22px 56px oklch(15% 0.03 258 / 0.2);
-  --backdrop-modal: oklch(14% 0.025 258 / 0.56);
-  --nav-bg: oklch(99.6% 0.002 250 / 0.88);
-  --scrollbar-thumb: oklch(76% 0.016 252);
-  --scrollbar-track: oklch(95% 0.008 250);
+  /* Gentle paper-like elevation & overlays */
+  --shadow-sm: 0 1px 4px oklch(24% 0.015 75 / 0.045), 0 4px 14px oklch(24% 0.015 75 / 0.035);
+  --shadow-md: 0 8px 24px oklch(24% 0.015 75 / 0.075);
+  --shadow-lg: 0 20px 50px oklch(20% 0.015 75 / 0.16);
+  --shadow-btn: 0 1px 2px oklch(24% 0.015 75 / 0.04);
+  --backdrop-modal: oklch(20% 0.015 75 / 0.48);
+  --nav-bg: oklch(96.8% 0.008 85 / 0.88);
+  --scrollbar-thumb: oklch(76% 0.012 82);
+  --scrollbar-track: oklch(94.8% 0.008 85);
 }
 
 [data-theme="dark"] {
-  --color-bg: oklch(16.5% 0.025 258);
-  --color-surface: oklch(21.5% 0.028 258);
-  --color-surface-alt: oklch(26% 0.03 258);
-  --color-surface-hover: oklch(30% 0.034 258);
-  --color-ink: oklch(95% 0.01 250);
-  --color-ink-2: oklch(84% 0.018 250);
-  --color-muted: oklch(69% 0.02 255);
-  --color-border: oklch(31% 0.024 258);
-  --color-border-strong: oklch(42% 0.028 258);
+  --color-bg: oklch(18.5% 0.012 245);
+  --color-surface: oklch(22.5% 0.014 245);
+  --color-surface-alt: oklch(26% 0.015 245);
+  --color-surface-hover: oklch(30% 0.016 245);
+  --color-ink: oklch(91.5% 0.009 85);
+  --color-ink-2: oklch(79% 0.011 85);
+  --color-muted: oklch(65% 0.012 85);
+  --color-border: oklch(31.5% 0.014 245);
+  --color-border-strong: oklch(42% 0.016 245);
 
-  --color-accent: oklch(72% 0.15 258);
-  --color-accent-soft: oklch(28% 0.06 260);
-  --color-accent-ink: oklch(16% 0.03 258);
-  --color-teal: oklch(78% 0.12 180);
-  --color-teal-soft: oklch(27% 0.048 182);
-  --color-amber: oklch(81% 0.15 80);
-  --color-amber-soft: oklch(29% 0.055 75);
-  --color-danger: oklch(72% 0.15 26);
-  --color-danger-soft: oklch(29% 0.05 26);
+  --color-accent: oklch(73% 0.105 242);
+  --color-accent-hover: oklch(78% 0.11 242);
+  --color-accent-soft: oklch(28.5% 0.036 244);
+  --color-accent-ink: oklch(17% 0.014 245);
+  --color-teal: oklch(75% 0.095 178);
+  --color-teal-soft: oklch(28% 0.032 180);
+  --color-amber: oklch(78% 0.11 72);
+  --color-amber-soft: oklch(29% 0.038 72);
+  --color-danger: oklch(72% 0.12 28);
+  --color-danger-soft: oklch(29% 0.04 28);
 
-  --color-chart-muted: oklch(46% 0.024 255);
-  --color-chart-grid: oklch(28% 0.024 258);
+  --color-chart-muted: oklch(48% 0.014 245);
+  --color-chart-grid: oklch(28.5% 0.014 245);
 
-  --shadow-sm: 0 2px 10px oklch(6% 0.02 258 / 0.35);
-  --shadow-md: 0 12px 32px oklch(6% 0.02 258 / 0.45);
-  --shadow-lg: 0 24px 64px oklch(5% 0.02 258 / 0.6);
-  --backdrop-modal: oklch(7% 0.02 258 / 0.72);
-  --nav-bg: oklch(16.5% 0.025 258 / 0.88);
-  --scrollbar-thumb: oklch(40% 0.025 258);
-  --scrollbar-track: oklch(18% 0.022 258);
+  --shadow-sm: 0 2px 10px oklch(8% 0.01 245 / 0.28);
+  --shadow-md: 0 10px 28px oklch(8% 0.01 245 / 0.36);
+  --shadow-lg: 0 22px 56px oklch(6% 0.01 245 / 0.5);
+  --shadow-btn: 0 1px 2px oklch(8% 0.01 245 / 0.25);
+  --backdrop-modal: oklch(10% 0.012 245 / 0.68);
+  --nav-bg: oklch(18.5% 0.012 245 / 0.88);
+  --scrollbar-thumb: oklch(40% 0.014 245);
+  --scrollbar-track: oklch(20% 0.012 245);
 }
 
 :root {
-  /* Zero-CDN local CJK + Latin type stacks */
-  --font-display: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif;
-  --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  /* Zero-CDN crisp local CJK + Latin type stacks */
+  --font-display: "HarmonyOS Sans SC", "MiSans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-body: "HarmonyOS Sans SC", "MiSans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* Spacing scale */
   --space-2xs: 4px;
@@ -84,26 +88,29 @@
   --space-xl: 36px;
   --space-2xl: 56px;
   --space-3xl: 80px;
+  --space-section: clamp(48px, 5.5vw, 68px);
 
-  /* Type scale */
-  --text-xs: 0.8125rem;
+  /* Comfortable reading type scale */
+  --text-xs: 0.84375rem;
   --text-sm: 0.9375rem;
+  --text-reading: 0.96875rem;
   --text-body: 1rem;
-  --text-lead: 1.0625rem;
+  --text-lead: 1.125rem;
   --text-title: 1.25rem;
-  --text-section: clamp(1.5rem, 2.3vw, 2rem);
-  --text-display: clamp(2.5rem, 4.5vw, 3.625rem);
-  --text-metric: clamp(1.5rem, 2.4vw, 1.95rem);
+  --text-section: clamp(1.5rem, 2.2vw, 1.875rem);
+  --text-display: clamp(2.35rem, 4vw, 3.25rem);
+  --text-metric: clamp(1.5rem, 2.2vw, 1.9rem);
 
   /* Radii & layout */
-  --radius-sm: 8px;
+  --radius-sm: 6px;
+  --radius-control: 10px;
   --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-lg: 14px;
   --radius-pill: 999px;
-  --container-max: 1180px;
-  --measure: 66ch;
-  --nav-height: 64px;
-  --control-height: 40px;
+  --container-max: 1080px;
+  --measure: 64ch;
+  --nav-height: 68px;
+  --control-height: 42px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Layering */

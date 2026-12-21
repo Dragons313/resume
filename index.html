@@ -7,7 +7,7 @@
   <meta name="description" content="于滔，28 届计算机科学与技术硕士在读。完整展示 LLM 路径规划、Spring Boot 推荐系统、《铲铲残局》双端求解器及晶晨半导体、新石器慧通、软通动力实习经历；支持点击四个求职意向查看岗位匹配速览弹窗。">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/styles.css?v=2.2">
+  <link rel="stylesheet" href="css/styles.css?v=2.3">
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳至正文</a>
@@ -49,7 +49,7 @@
           <div class="hero-content">
             <h1 id="hero-name" class="hero-name">于滔</h1>
             <p class="hero-tagline">28 届计算机科学与技术硕士在读</p>
-            <p class="hero-summary">习惯先把问题测清楚再做工程改造：在大模型评测、软硬件程控自动化、后端性能调优与双端状态机验证中，用可复现的数据与自动化测试稳住系统。</p>
+            <p class="hero-summary">以 C++ 和 Python 为主力，习惯先把问题测清楚再做工程改造：在大模型评测、示波器程控自动化、后端性能调优与双端状态机验证中，用可复现的数据、自动化回归与差分校验稳住系统。</p>
 
             <div class="intent-block">
               <p class="intent-heading">求职意向（点击查看岗位匹配速览）</p>
@@ -113,10 +113,10 @@
               </div>
               <p class="entry-role">硕士研究课题 核心开发</p>
               <ul class="entry-bullets">
-                <li>需求映射：将乘客口语化出行偏好（如“不想爬坡”“少换乘”）转成路网权重，结合 GTFS 真实公交数据与 TOPSIS 多目标排序生成可执行路径方案。</li>
-                <li>双层评测定位问题：针对模型语义看似理解但真实路网走不通的痛点，构建 90 条与 336 条两套标注用例横向对比 Qwen、GLM、DeepSeek，测出执行层准确率仅 15% 至 36%。</li>
-                <li>约束兜底改造：据此改为规则优先解析配合硬约束校验器兜底，防止不合法推荐流入最终路径结果。</li>
-                <li>回归与规模实验：搭建 2,992 项自动化测试（含 144 个子测试）和快照漂移检查；在 6,446 个站点、421,960 条连接的完整公交路网上运行 36 组配置实验，留存超时与失败样本用于定位推理和检索瓶颈。</li>
+                <li><strong class="bullet-lead">需求映射：</strong>将乘客口语化出行偏好（如“不想爬坡”“少换乘”）转成路网权重，结合 GTFS 真实公交数据与 TOPSIS 多目标排序生成可执行路径方案。</li>
+                <li><strong class="bullet-lead">双层评测定位问题：</strong>针对模型语义看似理解但真实路网走不通的痛点，构建 90 条与 336 条两套标注用例横向对比 Qwen、GLM、DeepSeek，测出执行层准确率仅 15% 至 36%。</li>
+                <li><strong class="bullet-lead">约束兜底改造：</strong>据此改为规则优先解析配合硬约束校验器兜底，防止不合法推荐流入最终路径结果。</li>
+                <li><strong class="bullet-lead">回归与规模实验：</strong>搭建 2,992 项自动化测试（含 144 个子测试）和快照漂移检查；在 6,446 个站点、421,960 条连接的完整公交路网上运行 36 组配置实验，留存超时与失败样本用于定位推理和检索瓶颈。</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">Python</span>
@@ -143,9 +143,9 @@
               </div>
               <p class="entry-role">独立开发（后端架构与推荐策略）</p>
               <ul class="entry-bullets">
-                <li>权限与安全：设计游客、普通用户和管理员三级角色体系，在服务端统一完成接口鉴权与数据隔离，避免越权访问。</li>
-                <li>业务与数据沉淀：开发景点收藏分组、批量管理和热度统计等模块，把用户浏览与收藏行为沉淀为推荐输入。</li>
-                <li>推荐策略：针对新用户和新景点的冷启动问题，结合协同过滤、内容匹配与热门榜单三种策略实现多维度动态榜单，推荐点击率提升 35%。</li>
+                <li><strong class="bullet-lead">权限与安全：</strong>设计游客、普通用户和管理员三级角色体系，在服务端统一完成接口鉴权与数据隔离，避免越权访问。</li>
+                <li><strong class="bullet-lead">业务与数据沉淀：</strong>开发景点收藏分组、批量管理和热度统计等模块，把用户浏览与收藏行为沉淀为推荐输入。</li>
+                <li><strong class="bullet-lead">推荐策略：</strong>针对新用户和新景点的冷启动问题，结合协同过滤、内容匹配与热门榜单三种策略实现多维度动态榜单，推荐点击率提升 35%。</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">Java</span>
@@ -172,10 +172,10 @@
               </div>
               <p class="entry-role">光子高校共创训练营 独立完成</p>
               <ul class="entry-bullets">
-                <li>确定性求解器：用 Python 编写残局状态求解器，约 1 秒内枚举单题全部 9,240 种布阵，用于定量核对关卡难度与可行解法数量。</li>
-                <li>双端一致性验证：针对 Python 求解器与 JS/微信端两份战斗规则实现，编写差分测试脚本在 75,240 个局面上逐事件比对战斗日志，确认结果零偏差。</li>
-                <li>工程交付与回归：建立网页端 9 组与微信端 18 项回归检查（覆盖两种画布尺寸）；体验版 0.9.1（约 895KB）上传后依据试玩反馈完成三轮迭代（首局引导、主界面减字、射程与音效）。</li>
-                <li>玩法与文档：将自走棋改造为连续三关残局（跨关保留支援、每关限用一项），独立完成主策划案、数值与关卡附录及程序设计文档。</li>
+                <li><strong class="bullet-lead">确定性求解器：</strong>用 Python 编写残局状态求解器，约 1 秒内枚举单题全部 9,240 种布阵，用于定量核对关卡难度与可行解法数量。</li>
+                <li><strong class="bullet-lead">双端一致性验证：</strong>针对 Python 求解器与 JS/微信端两份战斗规则实现，编写差分测试脚本在 75,240 个局面上逐事件比对战斗日志，确认结果零偏差。</li>
+                <li><strong class="bullet-lead">工程交付与回归：</strong>建立网页端 9 组与微信端 18 项回归检查（覆盖两种画布尺寸）；体验版 0.9.1（约 895KB）上传后依据试玩反馈完成三轮迭代（首局分步引导、主界面减字、原地射程与音效、胜利目标常驻屏幕）。</li>
+                <li><strong class="bullet-lead">玩法与文档：</strong>将自走棋改造为连续三关残局（单关约 2–3 分钟可分次完成，跨关保留支援、每关限用一项）；设计同题挑战与“朋友出题”社交裂变，不做数值养成，独立完成主策划案、数值与关卡附录及程序设计文档。</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">Python</span>
@@ -223,10 +223,10 @@
               <span class="metric-pill">闭环 27 个显示缺陷</span>
             </div>
             <ul class="entry-bullets">
-              <li>独立开发 DisplayHDR-CTS 面板响应时间自动化测试程序，通过 VISA/SCPI 协议用 C++ 和 Python 程控示波器，将设备连接、Profile 与电压校准、垂直档位、触发和时基配置做成一键流程。</li>
-              <li>设计多次采集、波形对齐再取平均的降噪算法，自动计算 GtG 响应时间、尾部稳定性、过冲和 CSF 指标并输出达标判定，单块面板测试耗时从约 20 分钟压缩至约 3 分钟，重复测试偏差控制在 8% 以内。</li>
-              <li>参与海外 TV 项目 LCD、Pixel、HDR 显示模块功能测试与调试，沿 Android/Linux 框架层追查到驱动层定位根因并回归确认，累计闭环 27 个显示缺陷。</li>
-              <li>完成显示器 OSD 菜单功能测试，并独立编写 Python/Shell 日志自动筛选分析与代码提交统计脚本，减少重复性人工工作。</li>
+              <li><strong class="bullet-lead">自动化框架：</strong>独立开发 DisplayHDR-CTS 面板响应时间自动化测试程序，通过 VISA/SCPI 协议用 C++ 和 Python 程控示波器，将设备连接、Profile 与电压校准、垂直档位、触发和时基配置做成一键流程。</li>
+              <li><strong class="bullet-lead">波形降噪与判定：</strong>设计多次采集、波形对齐再取平均的降噪算法，自动计算 GtG 响应时间、尾部稳定性、过冲和 CSF 指标并输出达标判定，单块面板测试耗时从约 20 分钟压缩至约 3 分钟，重复测试偏差控制在 8% 以内。</li>
+              <li><strong class="bullet-lead">底层排障与闭环：</strong>参与海外 TV 项目 LCD、Pixel、HDR 显示模块功能测试与调试，沿 Android/Linux 框架层追查到驱动层定位根因并回归确认，累计闭环 27 个显示缺陷。</li>
+              <li><strong class="bullet-lead">OSD 与效能工具：</strong>完成显示器 OSD 菜单功能测试，并独立编写 Python/Shell 日志自动分析与代码提交统计脚本，自动筛选并归类异常日志，减少重复性人工工作。</li>
             </ul>
             <div class="internship-footer">
               <div class="tag-row">
@@ -251,9 +251,9 @@
               <span class="metric-pill">统一验收口径</span>
             </div>
             <ul class="entry-bullets">
-              <li>负责无人车部署前的点云地图建图、质检与异常排查，重点核查隧道、桥梁、旷野等定位高风险场景的点云分层、重影、缺失等缺陷并判断归属建图或定位环节。</li>
-              <li>针对早期交付验收尺度不统一、同类问题反复返工的情况，梳理制定点云地图交付质检标准与问题分类规范，统一团队判错口径。</li>
-              <li>全程跟进每个缺陷从提单反馈、研发修复到重新复检的闭环过程，累计完成 223 张点云地图质检交付。</li>
+              <li><strong class="bullet-lead">高风险场景质检：</strong>负责无人车部署前的点云地图建图、质检与异常排查，重点核查隧道、桥梁、旷野等定位高风险场景的点云分层、重影、缺失等缺陷并判断归属建图或定位环节。</li>
+              <li><strong class="bullet-lead">质检规范制定：</strong>针对早期交付验收尺度不统一、同类问题反复返工的情况，梳理制定点云地图交付质检标准与问题分类规范，统一团队判错口径。</li>
+              <li><strong class="bullet-lead">缺陷全流程闭环：</strong>全程跟进每个缺陷从提单反馈、研发修复到重新复检的闭环过程，累计完成 223 张点云地图质检交付。</li>
             </ul>
             <div class="internship-footer">
               <div class="tag-row">
@@ -277,9 +277,9 @@
               <span class="metric-pill">动态数据大屏</span>
             </div>
             <ul class="entry-bullets">
-              <li>参与旅游行业多源业务数据的数仓建设，围绕收入、客流量和景区信息编写 SQL 脚本完成抽取、清洗、格式规整与一致性核对。</li>
-              <li>针对核心数据报表查询缓慢问题逐条排查慢查询 SQL 执行逻辑，通过补建合适的联合索引和调整查询条件，将关键报表生成耗时从分钟级压至秒级。</li>
-              <li>基于 ECharts 独立开发旅游行业动态数据大屏，将零散业务表转为收入趋势、热门景区分布与高性价比产品视图支撑决策。</li>
+              <li><strong class="bullet-lead">多源数仓 ETL：</strong>参与旅游行业多源业务数据的数仓建设，围绕收入、客流量和景区信息编写 SQL 脚本完成抽取、清洗、格式规整与一致性核对。</li>
+              <li><strong class="bullet-lead">慢查询索引调优：</strong>针对核心数据报表查询缓慢问题逐条排查慢查询 SQL 执行逻辑，通过补建合适的联合索引和调整查询条件，将关键报表生成耗时从分钟级压至秒级。</li>
+              <li><strong class="bullet-lead">动态决策大屏：</strong>基于 ECharts 独立开发旅游行业动态数据大屏，将零散业务表转为收入趋势、热门景区分布与高性价比产品视图支撑决策。</li>
             </ul>
             <div class="internship-footer">
               <div class="tag-row">
@@ -315,7 +315,7 @@
         <div id="viz-strip" class="viz-strip" aria-label="工程验证与缺陷闭环规模">
           <div class="viz-strip-item" data-tone="accent">
             <span class="viz-strip-val">75,240 <span class="viz-strip-unit">局面</span></span>
-            <span class="viz-strip-label">《铲铲残局》双端逐事件差分（零偏差）</span>
+            <span class="viz-strip-label">《铲铲残局》双端逐事件零偏差</span>
           </div>
           <div class="viz-strip-item" data-tone="teal">
             <span class="viz-strip-val">2,992 <span class="viz-strip-unit">项</span></span>
@@ -366,7 +366,7 @@
               <h3 class="skill-title">系统底层与测试开发</h3>
               <span class="skill-level">工程闭环</span>
             </div>
-            <p class="skill-detail">熟悉 Linux 命令、Git 与 Docker 基础；具备 VISA/SCPI 示波器程控、Android/Linux 显示框架到驱动层排障、差分测试、快照回归与点云质检规范经验。</p>
+            <p class="skill-detail">熟悉 Linux 常用命令、日志排查与 Git / Docker 基础；掌握软件测试流程（等价类、边界值、场景法），具备 VISA/SCPI 示波器程控、显示性能（GtG / 过冲 / 尾部稳定性）与 Android/Linux 框架到驱动层排障、差分测试、快照回归与点云质检经验。</p>
           </article>
           <article class="skill-card">
             <div class="skill-head">
@@ -393,8 +393,8 @@
             </div>
             <p class="education-degree">计算机科学与技术 硕士在读</p>
             <ul class="entry-bullets">
-              <li>研究方向：LLM 出行需求解析与公交推荐，涉及规则解析、约束校验、多目标排序与模型评测。</li>
-              <li>竞赛与实践：CCPC 广西省赛银牌、蓝桥杯省一等奖；PyTorch 复现 Transformer 结构；腾讯游戏客户端训练营、光子高校共创训练营（游戏策划方向）。</li>
+              <li><strong class="bullet-lead">研究方向：</strong>LLM 出行需求解析与公交推荐，涉及规则解析、约束校验、多目标排序与模型评测。</li>
+              <li><strong class="bullet-lead">竞赛与实践：</strong>CCPC 广西省赛银牌、蓝桥杯省一等奖；PyTorch 复现 Transformer 结构；腾讯游戏客户端训练营、光子高校共创训练营（游戏策划方向）。</li>
             </ul>
           </article>
           <article class="education-card">
@@ -404,9 +404,28 @@
             </div>
             <p class="education-degree">计算机科学与技术 本科</p>
             <ul class="entry-bullets">
-              <li>学业成绩：GPA 3.7/5.0，专业排名 15/135，连续两年校级三等奖学金，数学建模省级一等奖。</li>
-              <li>主修与社团：数据结构、操作系统、计算机网络、数据库原理、软件工程、计算机组成原理；曾任院级计算机科协主席（2020.09 至 2023.05）与记者团部员（2020.09 至 2022.06）。</li>
+              <li><strong class="bullet-lead">学业成绩：</strong>GPA 3.7/5.0，专业排名 15/135，连续两年校级三等奖学金，数学建模省级一等奖。</li>
+              <li><strong class="bullet-lead">主修课程：</strong>数据结构、操作系统、计算机网络、数据库原理、软件工程、计算机组成原理。</li>
             </ul>
+          </article>
+        </div>
+
+        <div id="campus-grid" class="campus-grid" aria-label="校园与社团经历">
+          <article class="campus-card">
+            <div class="entry-head">
+              <h3 class="campus-title">学生会院级（计算机科协）</h3>
+              <span class="entry-period">2020.09 至 2023.05</span>
+            </div>
+            <p class="campus-role">主席</p>
+            <p class="campus-detail">统筹院级计算机科协日常事务，负责算法竞赛与编程马拉松赛前培训，带队编写技术文档与竞赛指南。</p>
+          </article>
+          <article class="campus-card">
+            <div class="entry-head">
+              <h3 class="campus-title">记者团</h3>
+              <span class="entry-period">2020.09 至 2022.06</span>
+            </div>
+            <p class="campus-role">部员</p>
+            <p class="campus-detail">负责 PS、PR、海报制作与学校邮件管理等新媒体相关工作。</p>
           </article>
         </div>
 
@@ -519,8 +538,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="js/resume-data.js?v=2.2" defer></script>
-  <script src="js/charts.js?v=2.2" defer></script>
-  <script src="js/app.js?v=2.2" defer></script>
+  <script src="js/resume-data.js?v=2.3" defer></script>
+  <script src="js/charts.js?v=2.3" defer></script>
+  <script src="js/app.js?v=2.3" defer></script>
 </body>
 </html>

@@ -29,6 +29,7 @@
     vizStrip: document.getElementById("viz-strip"),
     skillsGrid: document.getElementById("skills-grid"),
     educationGrid: document.getElementById("education-grid"),
+    campusGrid: document.getElementById("campus-grid"),
     gamingDetails: document.getElementById("gaming"),
     gamingContent: document.getElementById("gaming-content"),
     footerIntentList: document.getElementById("footer-intent-list"),
@@ -53,6 +54,20 @@
     if (className) el.className = className;
     if (typeof text === "string") el.textContent = text;
     return el;
+  }
+
+  /* Safe lead-in bullet renderer: highlights short Chinese prefix before "：" via DOM nodes */
+  function createBulletLi(text) {
+    const li = document.createElement("li");
+    if (typeof text !== "string") return li;
+    const colonIdx = text.indexOf("：");
+    if (colonIdx > 0 && colonIdx <= 14 && text.slice(0, colonIdx).trim().length > 0) {
+      li.appendChild(createEl("strong", "bullet-lead", text.slice(0, colonIdx + 1)));
+      li.appendChild(document.createTextNode(text.slice(colonIdx + 1)));
+    } else {
+      li.textContent = text;
+    }
+    return li;
   }
 
   function isSafeHttpUrl(url) {
@@ -498,7 +513,7 @@
     if (Array.isArray(item.details) && item.details.length) {
       const ul = createEl("ul", "modal-list");
       item.details.forEach(function (d) {
-        ul.appendChild(createEl("li", "", d));
+        ul.appendChild(createBulletLi(d));
       });
       nodes.push(ul);
     }
@@ -552,7 +567,7 @@
 
       const ul = createEl("ul", "entry-bullets");
       proj.details.forEach(function (line) {
-        ul.appendChild(createEl("li", "", line));
+        ul.appendChild(createBulletLi(line));
       });
       main.appendChild(ul);
 
@@ -564,7 +579,7 @@
 
       const actions = createEl("div", "entry-actions");
       const detailLabel = proj.screenshots ? "查看双实机图与流程" : "查看架构与量化图";
-      const detailBtn = createEl("button", "btn btn--primary btn--small", detailLabel);
+      const detailBtn = createEl("button", "btn btn--soft btn--small", detailLabel);
       detailBtn.type = "button";
       detailBtn.addEventListener("click", function () {
         openCaseModal(proj.id, detailBtn);
@@ -654,7 +669,7 @@
 
       const ul = createEl("ul", "entry-bullets");
       item.details.forEach(function (d) {
-        ul.appendChild(createEl("li", "", d));
+        ul.appendChild(createBulletLi(d));
       });
       card.appendChild(ul);
 
@@ -745,7 +760,7 @@
   function renderVizStrip() {
     if (!els.vizStrip) return;
     const items = [
-      { value: "75,240", unit: "局面", label: "《铲铲残局》双端逐事件差分（零偏差）", tone: "accent", caseId: "chancan" },
+      { value: "75,240", unit: "局面", label: "《铲铲残局》双端逐事件零偏差", tone: "accent", caseId: "chancan" },
       { value: "2,992", unit: "项", label: "LLM 路径规划测试（144 子测试）", tone: "teal", caseId: "llm-transit" },
       { value: "223", unit: "张", label: "自动驾驶点云地图交付质检闭环", tone: "amber", caseId: "neolix" },
       { value: "27", unit: "个", label: "海外 TV 显示模块框驱层缺陷闭环", tone: "muted", caseId: "amlogic-cts" }
@@ -813,12 +828,29 @@
       card.appendChild(createEl("p", "education-degree", edu.degree));
       const ul = createEl("ul", "entry-bullets");
       edu.details.forEach(function (d) {
-        ul.appendChild(createEl("li", "", d));
+        ul.appendChild(createBulletLi(d));
       });
       card.appendChild(ul);
       frag.appendChild(card);
     });
     els.educationGrid.replaceChildren(frag);
+  }
+
+  /* Render Campus & Club Experiences */
+  function renderCampus() {
+    if (!els.campusGrid || !Array.isArray(data.campus)) return;
+    const frag = document.createDocumentFragment();
+    data.campus.forEach(function (item) {
+      const card = createEl("article", "campus-card");
+      const head = createEl("div", "entry-head");
+      head.appendChild(createEl("h3", "campus-title", item.org));
+      head.appendChild(createEl("span", "entry-period", item.period));
+      card.appendChild(head);
+      card.appendChild(createEl("p", "campus-role", item.role));
+      card.appendChild(createEl("p", "campus-detail", item.detail));
+      frag.appendChild(card);
+    });
+    els.campusGrid.replaceChildren(frag);
   }
 
   /* Render Gaming inside collapsed <details> drawer */
@@ -950,6 +982,7 @@
   renderVizStrip();
   renderSkills();
   renderEducation();
+  renderCampus();
   renderGaming();
   renderFooterIntents();
   bindEvents();
