@@ -1,6 +1,6 @@
 /* Yu Tao Portfolio v3.0 — Warm Paper Editorial Typography, 3-Tab Quant Lab & Crisp Controls */
 
-@import "./tokens.css?v=3.0";
+@import "./tokens.css?v=3.1";
 
 *,
 *::before,
@@ -515,10 +515,17 @@ button {
 .hero-meta-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px 24px;
   font-size: var(--text-xs);
   color: var(--color-muted);
   margin-bottom: 24px;
+}
+
+.hero-email {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-accent);
 }
 
 .hero-cta-row {
@@ -1553,8 +1560,6 @@ button.viz-strip-item:hover {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: var(--space-xl);
-  padding-bottom: var(--space-lg);
-  border-bottom: 1px solid var(--color-border);
 }
 
 .footer-heading {
@@ -1629,16 +1634,6 @@ button.viz-strip-item:hover {
 
 .share-param {
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-}
-
-.footer-base {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  padding-top: var(--space-md);
   font-size: var(--text-xs);
   color: var(--color-muted);
 }
@@ -2102,7 +2097,6 @@ body.modal-open .back-to-top {
   .modal-root,
   .back-to-top,
   .toast,
-  .footer-base,
   #metrics,
   #viz-strip,
   .gaming-collapsible-hint,
@@ -2159,6 +2153,11 @@ body.modal-open .back-to-top {
     margin-bottom: 1.5pt;
     font-size: 7.2pt;
     line-height: 1.22;
+  }
+
+  .hero-email {
+    color: var(--color-accent);
+    font-weight: 600;
   }
 
   .intent-chip {

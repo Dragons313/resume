@@ -13,10 +13,6 @@ window.RESUME_DATA = {
       {
         label: "gitee.com/wanyi-ship/moyuntianji",
         url: "https://gitee.com/wanyi-ship/moyuntianji"
-      },
-      {
-        label: "github.com/Dragons313/resume",
-        url: "https://github.com/Dragons313/resume"
       }
     ]
   },
