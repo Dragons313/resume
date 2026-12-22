@@ -7,14 +7,15 @@
 
   const THEME_STORAGE_KEY = "yutao-resume-theme";
   let lastTriggerEl = null;
-  let lastLightboxTriggerEl = null;
   let toastTimer = null;
   let currentIntentParam = resolveIntentFromUrl();
+  let activeVizTabId = Array.isArray(data.vizTabs) && data.vizTabs.length ? data.vizTabs[0].id : "";
 
   const els = {
     themeBtn: document.getElementById("btn-theme"),
     printBtn: document.getElementById("btn-print"),
     progress: document.getElementById("scroll-progress"),
+    backToTop: document.getElementById("btn-back-to-top"),
     intentBanner: document.getElementById("intent-banner"),
     intentBannerText: document.getElementById("intent-banner-text"),
     intentBannerOpen: document.getElementById("intent-banner-open"),
@@ -23,14 +24,16 @@
     intentChips: Array.from(document.querySelectorAll("[data-intent]")),
     copyEmailHero: document.getElementById("btn-copy-email-hero"),
     copyEmailFooter: document.getElementById("btn-copy-email-footer"),
+    heroKpiGrid: document.getElementById("hero-kpi-grid"),
     projectList: document.getElementById("project-list"),
+    projectCompactWrap: document.getElementById("project-compact-wrap"),
     internshipList: document.getElementById("internship-list"),
+    vizTabs: document.getElementById("viz-tabs"),
     vizGrid: document.getElementById("viz-grid"),
     vizStrip: document.getElementById("viz-strip"),
     skillsGrid: document.getElementById("skills-grid"),
     educationGrid: document.getElementById("education-grid"),
     campusGrid: document.getElementById("campus-grid"),
-    gamingDetails: document.getElementById("gaming"),
     gamingContent: document.getElementById("gaming-content"),
     footerIntentList: document.getElementById("footer-intent-list"),
     modalRoot: document.getElementById("modal-root"),
@@ -41,11 +44,6 @@
     modalClose: document.getElementById("modal-close"),
     modalBody: document.getElementById("modal-body"),
     modalActions: document.getElementById("modal-actions"),
-    lightboxRoot: document.getElementById("lightbox-root"),
-    lightboxBackdrop: document.getElementById("lightbox-backdrop"),
-    lightboxImg: document.getElementById("lightbox-img"),
-    lightboxCaption: document.getElementById("lightbox-caption"),
-    lightboxClose: document.getElementById("lightbox-close"),
     toast: document.getElementById("toast")
   };
 
@@ -61,7 +59,7 @@
     const li = document.createElement("li");
     if (typeof text !== "string") return li;
     const colonIdx = text.indexOf("：");
-    if (colonIdx > 0 && colonIdx <= 14 && text.slice(0, colonIdx).trim().length > 0) {
+    if (colonIdx > 0 && colonIdx <= 18 && text.slice(0, colonIdx).trim().length > 0) {
       li.appendChild(createEl("strong", "bullet-lead", text.slice(0, colonIdx + 1)));
       li.appendChild(document.createTextNode(text.slice(colonIdx + 1)));
     } else {
@@ -168,15 +166,19 @@
     applyTheme(saved);
   }
 
-  /* Scroll progress bar */
-  function initScrollProgress() {
-    if (!els.progress) return;
+  /* Scroll progress bar & Back-to-Top button */
+  function initScrollChrome() {
     let ticking = false;
     function update() {
       const doc = document.documentElement;
       const maxScroll = doc.scrollHeight - window.innerHeight;
-      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100))) : 0;
-      els.progress.value = pct;
+      if (els.progress) {
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100))) : 0;
+        els.progress.value = pct;
+      }
+      if (els.backToTop) {
+        els.backToTop.classList.toggle("is-visible", window.scrollY > 420);
+      }
       ticking = false;
     }
     window.addEventListener("scroll", function () {
@@ -187,9 +189,16 @@
     }, { passive: true });
     window.addEventListener("resize", update, { passive: true });
     update();
+
+    if (els.backToTop) {
+      els.backToTop.replaceChildren(charts.buildIcon("arrowUp"));
+      els.backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      });
+    }
   }
 
-  /* Scrollspy for sticky header navigation */
+  /* Scrollspy for sticky header navigation (underline indicator) */
   function initScrollSpy() {
     if (!els.navLinks || !els.navLinks.length) return;
     const sections = els.navLinks
@@ -235,14 +244,10 @@
 
     if (typeof window.IntersectionObserver === "function") {
       const observer = new window.IntersectionObserver(
-        function () {
-          updateByPosition();
-        },
+        function () { updateByPosition(); },
         { rootMargin: "-18% 0px -65% 0px", threshold: [0, 0.25, 0.6] }
       );
-      sections.forEach(function (sec) {
-        observer.observe(sec);
-      });
+      sections.forEach(function (sec) { observer.observe(sec); });
     }
 
     let spying = false;
@@ -259,7 +264,7 @@
     updateByPosition();
   }
 
-  /* Focus trap helper for modal and lightbox (supports HTML & SVG focusables) */
+  /* Focus trap helper for modal (supports HTML & SVG focusables) */
   function trapFocus(container, event) {
     if (!container) return;
     const selector = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -304,38 +309,6 @@
     }, 1900);
   }
 
-  /* Lightbox */
-  function openLightbox(src, caption, triggerEl) {
-    if (!els.lightboxRoot || !els.lightboxImg) return;
-    lastLightboxTriggerEl = triggerEl || document.activeElement;
-    els.lightboxImg.src = src;
-    els.lightboxImg.alt = caption || "实机截图预览";
-    if (els.lightboxCaption) els.lightboxCaption.textContent = caption || "";
-    els.lightboxRoot.hidden = false;
-    document.body.classList.add("modal-open");
-    if (els.lightboxClose) els.lightboxClose.focus();
-  }
-
-  function closeLightbox() {
-    if (!els.lightboxRoot || els.lightboxRoot.hidden) return;
-    els.lightboxRoot.hidden = true;
-    const returnTarget = lastLightboxTriggerEl;
-    lastLightboxTriggerEl = null;
-    if (els.modalRoot && !els.modalRoot.hidden) {
-      if (returnTarget && typeof returnTarget.focus === "function" && els.modalRoot.contains(returnTarget)) {
-        returnTarget.focus();
-      } else if (els.modalClose) {
-        els.modalClose.focus();
-      }
-      return;
-    }
-    document.body.classList.remove("modal-open");
-    const fallbackTarget = returnTarget || lastTriggerEl;
-    if (fallbackTarget && typeof fallbackTarget.focus === "function") {
-      fallbackTarget.focus();
-    }
-  }
-
   /* Modal core */
   function openModal(title, subtitle, bodyNodes, actionNodes, triggerEl) {
     if (!els.modalRoot) return;
@@ -353,9 +326,7 @@
   function closeModal() {
     if (!els.modalRoot || els.modalRoot.hidden) return;
     els.modalRoot.hidden = true;
-    if (!els.lightboxRoot || els.lightboxRoot.hidden) {
-      document.body.classList.remove("modal-open");
-    }
+    document.body.classList.remove("modal-open");
     if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
       lastTriggerEl.focus();
     }
@@ -365,6 +336,7 @@
   function findCaseById(caseId) {
     const project = data.projects.find(function (p) { return p.id === caseId; });
     if (project) return project;
+    if (data.compactProject && data.compactProject.id === caseId) return data.compactProject;
     if (data.cases && data.cases[caseId]) return data.cases[caseId];
     return null;
   }
@@ -441,7 +413,7 @@
     );
   }
 
-  /* Case Study Modal (architecture diagram, evaluation chart, or dual screenshots) */
+  /* Case Study Modal (architecture diagram & interactive experiment chart) */
   function openCaseModal(caseId, triggerEl) {
     const item = findCaseById(caseId);
     if (!item) return;
@@ -458,48 +430,6 @@
       nodes.push(metricsGrid);
     }
 
-    if (Array.isArray(item.screenshots) && item.screenshots.length) {
-      const gallery = createEl("div", "modal-gallery");
-      const tabs = createEl("div", "modal-gallery-tabs");
-      const shotBtn = createEl("button", "modal-shot-btn");
-      shotBtn.type = "button";
-      const shotImg = createEl("img", "modal-shot-img");
-      shotBtn.appendChild(shotImg);
-      const captionEl = createEl("p", "modal-shot-caption");
-
-      let activeIdx = 0;
-      function setShot(idx) {
-        activeIdx = idx;
-        const s = item.screenshots[idx];
-        shotImg.src = s.src;
-        shotImg.alt = s.caption;
-        captionEl.textContent = s.caption + "（点击图片可放大预览）";
-        Array.from(tabs.children).forEach(function (t, ti) {
-          t.setAttribute("aria-pressed", ti === idx ? "true" : "false");
-        });
-      }
-
-      item.screenshots.forEach(function (_s, idx) {
-        const tb = createEl("button", "filter-pill", idx === 0 ? "5×6 布阵实机图" : "自动战斗回放图");
-        tb.type = "button";
-        tb.addEventListener("click", function () {
-          setShot(idx);
-        });
-        tabs.appendChild(tb);
-      });
-
-      shotBtn.addEventListener("click", function () {
-        const cur = item.screenshots[activeIdx];
-        openLightbox(cur.src, cur.caption, shotBtn);
-      });
-
-      setShot(0);
-      gallery.appendChild(tabs);
-      gallery.appendChild(shotBtn);
-      gallery.appendChild(captionEl);
-      nodes.push(gallery);
-    }
-
     if (item.chartType) {
       const vizSvg = charts.byType(item.chartType);
       if (vizSvg) {
@@ -507,6 +437,15 @@
         vizWrap.appendChild(vizSvg);
         attachChartInsights(vizSvg, vizWrap);
         nodes.push(vizWrap);
+      }
+    }
+
+    if (item.coverType && item.coverType !== item.chartType) {
+      const archSvg = charts.byType(item.coverType);
+      if (archSvg) {
+        const archWrap = createEl("div", "modal-viz");
+        archWrap.appendChild(archSvg);
+        nodes.push(archWrap);
       }
     }
 
@@ -549,7 +488,32 @@
     );
   }
 
-  /* Render Projects directly with FULL technical bullet points on homepage */
+  /* Render clickable Hero KPI ledger tiles */
+  function renderHeroKpis() {
+    if (!els.heroKpiGrid || !Array.isArray(data.heroKpis)) return;
+    const frag = document.createDocumentFragment();
+    data.heroKpis.forEach(function (kpi) {
+      const btn = createEl("button", "hero-kpi-item");
+      btn.type = "button";
+      btn.setAttribute("aria-label", kpi.value + " " + kpi.unit + "，" + kpi.label + "，点击跳转定位");
+
+      const valEl = createEl("div", "metric-val", kpi.value);
+      valEl.appendChild(createEl("span", "metric-unit", kpi.unit));
+      btn.appendChild(valEl);
+      btn.appendChild(createEl("div", "metric-label", kpi.label));
+
+      btn.addEventListener("click", function () {
+        if (kpi.vizTab) {
+          switchVizTab(kpi.vizTab, false);
+        }
+        jumpAndHighlight(kpi.targetId);
+      });
+      frag.appendChild(btn);
+    });
+    els.heroKpiGrid.replaceChildren(frag);
+  }
+
+  /* Render 3 numbered editorial flagship projects + compact Spring Boot engineering row */
   function renderProjects() {
     if (!els.projectList) return;
     const frag = document.createDocumentFragment();
@@ -559,7 +523,12 @@
 
       const main = createEl("div", "project-main");
       const head = createEl("div", "entry-head");
-      head.appendChild(createEl("h3", "entry-title", proj.title));
+      const titleGroup = createEl("div", "entry-title-group");
+      if (proj.index) {
+        titleGroup.appendChild(createEl("span", "project-index", proj.index));
+      }
+      titleGroup.appendChild(createEl("h3", "entry-title", proj.title));
+      head.appendChild(titleGroup);
       head.appendChild(createEl("span", "entry-period", proj.period));
       main.appendChild(head);
 
@@ -578,8 +547,7 @@
       main.appendChild(tagRow);
 
       const actions = createEl("div", "entry-actions");
-      const detailLabel = proj.screenshots ? "查看双实机图与流程" : "查看架构与量化图";
-      const detailBtn = createEl("button", "btn btn--soft btn--small", detailLabel);
+      const detailBtn = createEl("button", "btn btn--soft btn--small", "查看实验图表与架构");
       detailBtn.type = "button";
       detailBtn.addEventListener("click", function () {
         openCaseModal(proj.id, detailBtn);
@@ -597,30 +565,18 @@
       main.appendChild(actions);
       card.appendChild(main);
 
-      // Right compact visual aside
+      // Right theme-reactive architecture preview & 3-KPI strip
       const aside = createEl("div", "project-aside");
-      const previewBtn = createEl(
-        "button",
-        proj.coverImage ? "project-preview-btn project-preview-btn--img" : "project-preview-btn"
-      );
+      const previewBtn = createEl("button", "project-preview-btn");
       previewBtn.type = "button";
-      previewBtn.setAttribute("aria-label", "放大查看 " + proj.title + " 图表或实机图");
-      if (proj.coverImage) {
-        const img = createEl("img", "project-thumb");
-        img.src = proj.coverImage;
-        img.alt = proj.coverAlt || proj.title;
-        img.loading = "lazy";
-        previewBtn.appendChild(img);
-        previewBtn.addEventListener("click", function () {
-          openCaseModal(proj.id, previewBtn);
-        });
-      } else if (proj.coverType) {
+      previewBtn.setAttribute("aria-label", "放大查看 " + proj.title + " 架构图与实验数据");
+      if (proj.coverType) {
         const svg = charts.byType(proj.coverType);
         if (svg) previewBtn.appendChild(svg);
-        previewBtn.addEventListener("click", function () {
-          openCaseModal(proj.id, previewBtn);
-        });
       }
+      previewBtn.addEventListener("click", function () {
+        openCaseModal(proj.id, previewBtn);
+      });
       aside.appendChild(previewBtn);
 
       if (proj.previewCaption) {
@@ -642,6 +598,38 @@
       frag.appendChild(card);
     });
     els.projectList.replaceChildren(frag);
+
+    // Compact Spring Boot engineering bar
+    if (els.projectCompactWrap && data.compactProject) {
+      const cp = data.compactProject;
+      const bar = createEl("article", "project-compact");
+      bar.id = cp.domId;
+
+      const cpMain = createEl("div", "project-compact-main");
+      const cpHead = createEl("div", "entry-head");
+      cpHead.appendChild(createEl("h3", "project-compact-title", cp.title));
+      cpHead.appendChild(createEl("span", "entry-period", cp.period));
+      cpMain.appendChild(cpHead);
+      cpMain.appendChild(createEl("p", "project-compact-summary", cp.summary));
+      bar.appendChild(cpMain);
+
+      const cpMeta = createEl("div", "project-compact-meta");
+      const tags = createEl("div", "tag-row");
+      cp.tags.slice(0, 3).forEach(function (t) {
+        tags.appendChild(createEl("span", "tag", t));
+      });
+      cpMeta.appendChild(tags);
+
+      const cpBtn = createEl("button", "btn btn--soft btn--small", "查看架构与复盘");
+      cpBtn.type = "button";
+      cpBtn.addEventListener("click", function () {
+        openCaseModal(cp.id, cpBtn);
+      });
+      cpMeta.appendChild(cpBtn);
+      bar.appendChild(cpMeta);
+
+      els.projectCompactWrap.replaceChildren(bar);
+    }
   }
 
   /* Render Internships directly with FULL bullets on homepage */
@@ -695,7 +683,7 @@
     els.internshipList.replaceChildren(frag);
   }
 
-  /* Shared interactive SVG chart insight binder (used by homepage dashboard & case modals) */
+  /* Shared interactive SVG chart insight binder */
   function attachChartInsights(svg, container, defaultInsight) {
     if (!svg || !container) return;
     const hitRows = Array.from(svg.querySelectorAll(".viz-hit-row"));
@@ -728,45 +716,81 @@
     container.appendChild(insightEl);
   }
 
-  /* Render 2-column high-legibility interactive charts + native HTML verification strip */
-  function renderVizDashboard() {
-    if (!els.vizGrid) return;
-    const cards = [
-      {
-        title: "示波器程控自动化提效",
-        sub: "晶晨半导体 DisplayHDR-CTS：人工调机 vs 程控采集",
-        svg: charts.buildOscilloscopeChart(),
-        defaultInsight: "VISA/SCPI 程控改造：C++/Python 一键校准并多次采集对齐取平均降噪，耗时压至约 3 分钟（-85%），重复偏差 < 8%。"
-      },
-      {
-        title: "LLM 双层评测定位执行瓶颈",
-        sub: "90 / 336 条用例实测执行层准确率 → 规则与硬约束兜底",
-        svg: charts.buildLlmEvalChart(),
-        defaultInsight: "双层评测暴露瓶颈：在 90 / 336 条标注用例上横向评测 Qwen、GLM、DeepSeek，语义看似理解但真实路网执行层准确率仅 15%–36%。"
-      }
-    ];
+  /* 3-Tab Quantitative Lab rendering & keyboard support */
+  function renderVizCardsForTab(tabId) {
+    if (!els.vizGrid || !Array.isArray(data.vizTabs)) return;
+    const tab = data.vizTabs.find(function (t) { return t.id === tabId; }) || data.vizTabs[0];
+    if (!tab) return;
+    els.vizGrid.setAttribute("aria-labelledby", "viz-tab-" + tab.id);
+
     const frag = document.createDocumentFragment();
-    cards.forEach(function (c) {
+    tab.cards.forEach(function (c) {
       const box = createEl("article", "viz-card");
       box.appendChild(createEl("h3", "viz-card-title", c.title));
       box.appendChild(createEl("p", "viz-card-sub", c.sub));
-      box.appendChild(c.svg);
-      attachChartInsights(c.svg, box, c.defaultInsight);
+      const svg = charts.byType(c.chartType);
+      if (svg) {
+        box.appendChild(svg);
+        attachChartInsights(svg, box, c.defaultInsight);
+      } else {
+        box.appendChild(createEl("p", "viz-insight", c.defaultInsight || ""));
+      }
       frag.appendChild(box);
     });
     els.vizGrid.replaceChildren(frag);
   }
 
+  function switchVizTab(tabId, focusButton) {
+    if (!els.vizTabs || !Array.isArray(data.vizTabs)) return;
+    if (!data.vizTabs.some(function (t) { return t.id === tabId; })) return;
+    activeVizTabId = tabId;
+    const tabBtns = Array.from(els.vizTabs.querySelectorAll('[role="tab"]'));
+    tabBtns.forEach(function (btn) {
+      const selected = btn.getAttribute("data-tab") === tabId;
+      btn.setAttribute("aria-selected", selected ? "true" : "false");
+      btn.setAttribute("tabindex", selected ? "0" : "-1");
+      if (selected && focusButton) btn.focus();
+    });
+    renderVizCardsForTab(tabId);
+  }
+
+  function renderVizDashboard() {
+    if (!els.vizTabs || !els.vizGrid || !Array.isArray(data.vizTabs)) return;
+    const tabFrag = document.createDocumentFragment();
+    data.vizTabs.forEach(function (tab, idx) {
+      const selected = tab.id === activeVizTabId;
+      const btn = createEl("button", "viz-tab", tab.label);
+      btn.type = "button";
+      btn.id = "viz-tab-" + tab.id;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("data-tab", tab.id);
+      btn.setAttribute("aria-controls", "viz-grid");
+      btn.setAttribute("aria-selected", selected ? "true" : "false");
+      btn.setAttribute("tabindex", selected ? "0" : "-1");
+      btn.addEventListener("click", function () {
+        switchVizTab(tab.id, false);
+      });
+      btn.addEventListener("keydown", function (event) {
+        let nextIdx = -1;
+        if (event.key === "ArrowRight") nextIdx = (idx + 1) % data.vizTabs.length;
+        else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + data.vizTabs.length) % data.vizTabs.length;
+        else if (event.key === "Home") nextIdx = 0;
+        else if (event.key === "End") nextIdx = data.vizTabs.length - 1;
+        if (nextIdx >= 0) {
+          event.preventDefault();
+          switchVizTab(data.vizTabs[nextIdx].id, true);
+        }
+      });
+      tabFrag.appendChild(btn);
+    });
+    els.vizTabs.replaceChildren(tabFrag);
+    renderVizCardsForTab(activeVizTabId);
+  }
+
   function renderVizStrip() {
-    if (!els.vizStrip) return;
-    const items = [
-      { value: "75,240", unit: "局面", label: "《铲铲残局》双端逐事件零偏差", tone: "accent", caseId: "chancan" },
-      { value: "2,992", unit: "项", label: "LLM 路径规划测试（144 子测试）", tone: "teal", caseId: "llm-transit" },
-      { value: "223", unit: "张", label: "自动驾驶点云地图交付质检闭环", tone: "amber", caseId: "neolix" },
-      { value: "27", unit: "个", label: "海外 TV 显示模块框驱层缺陷闭环", tone: "muted", caseId: "amlogic-cts" }
-    ];
+    if (!els.vizStrip || !Array.isArray(data.vizStrip)) return;
     const frag = document.createDocumentFragment();
-    items.forEach(function (it) {
+    data.vizStrip.forEach(function (it) {
       const btn = createEl("button", "viz-strip-item");
       btn.type = "button";
       btn.setAttribute("data-tone", it.tone);
@@ -836,7 +860,7 @@
     els.educationGrid.replaceChildren(frag);
   }
 
-  /* Render Campus & Club Experiences */
+  /* Render Campus (single wide card) */
   function renderCampus() {
     if (!els.campusGrid || !Array.isArray(data.campus)) return;
     const frag = document.createDocumentFragment();
@@ -899,15 +923,13 @@
       els.modalClose.addEventListener("click", closeModal);
     }
     if (els.modalBackdrop) els.modalBackdrop.addEventListener("click", closeModal);
-    if (els.lightboxClose) els.lightboxClose.addEventListener("click", closeLightbox);
-    if (els.lightboxBackdrop) els.lightboxBackdrop.addEventListener("click", closeLightbox);
 
     if (els.themeBtn) {
       els.themeBtn.addEventListener("click", function () {
         const cur = document.documentElement.getAttribute("data-theme");
         const next = cur === "dark" ? "light" : "dark";
         applyTheme(next);
-        showToast(next === "dark" ? "已切换至深色工程模式" : "已切换至明亮工作室模式");
+        showToast(next === "dark" ? "已切换至深色工程模式" : "已切换至暖纸护眼模式");
       });
     }
 
@@ -957,25 +979,18 @@
     }
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        if (els.lightboxRoot && !els.lightboxRoot.hidden) {
-          closeLightbox();
-        } else if (els.modalRoot && !els.modalRoot.hidden) {
-          closeModal();
-        }
+      if (event.key === "Escape" && els.modalRoot && !els.modalRoot.hidden) {
+        closeModal();
         return;
       }
-      if (event.key === "Tab") {
-        if (els.lightboxRoot && !els.lightboxRoot.hidden) {
-          trapFocus(els.lightboxRoot, event);
-        } else if (els.modalRoot && !els.modalRoot.hidden) {
-          trapFocus(els.modalDialog, event);
-        }
+      if (event.key === "Tab" && els.modalRoot && !els.modalRoot.hidden) {
+        trapFocus(els.modalDialog, event);
       }
     });
   }
 
   initTheme();
+  renderHeroKpis();
   renderProjects();
   renderInternships();
   renderVizDashboard();
@@ -986,6 +1001,6 @@
   renderGaming();
   renderFooterIntents();
   bindEvents();
-  initScrollProgress();
+  initScrollChrome();
   initScrollSpy();
 })();

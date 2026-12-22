@@ -1,4 +1,4 @@
-/* Yu Tao portfolio design tokens v2.3 — Warm Paper Eye-Care (light default) & Low-Glare Charcoal (dark) */
+/* Yu Tao portfolio design tokens v3.0 — Warm Paper Eye-Care (light default) & Low-Glare Charcoal (dark) */
 :root,
 [data-theme="light"] {
   --color-bg: oklch(96.8% 0.008 85);
@@ -116,8 +116,8 @@
   /* Layering */
   --z-nav: 30;
   --z-progress: 35;
+  --z-float: 40;
   --z-modal: 60;
-  --z-lightbox: 80;
   --z-toast: 90;
 
   /* Print overrides */
