@@ -599,7 +599,7 @@
     });
     els.projectList.replaceChildren(frag);
 
-    // Compact Spring Boot engineering bar
+    // Compact project bar (AI 语音绘图工具)
     if (els.projectCompactWrap && data.compactProject) {
       const cp = data.compactProject;
       const bar = createEl("article", "project-compact");
@@ -620,7 +620,7 @@
       });
       cpMeta.appendChild(tags);
 
-      const cpBtn = createEl("button", "btn btn--soft btn--small", "查看架构与复盘");
+      const cpBtn = createEl("button", "btn btn--soft btn--small", "查看项目复盘");
       cpBtn.type = "button";
       cpBtn.addEventListener("click", function () {
         openCaseModal(cp.id, cpBtn);

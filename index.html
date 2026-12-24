@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>于滔｜计算机硕士 · 个人简历与工程作品集</title>
-  <meta name="description" content="于滔，28 届计算机科学与技术硕士在读。完整展示小模型后训练与置信度放行、类型化执行契约与 C++ McRAPTOR 路由优化、《墨韵天机》Cocos 3.8.8 双引擎小游戏、Spring Boot 推荐系统及晶晨半导体、新石器慧通、软通动力实习经历。">
+  <meta name="description" content="于滔，28 届计算机科学与技术硕士在读。以 C++、Python 为主力，熟悉 TypeScript 与 Java。项目经历：高性能公交多目标路由与大模型约束解析、Cocos 自走棋与幸存者割草小游戏、Spring Boot 旅游推荐系统；实习经历：晶晨半导体 DisplayHDR 自动化测试、新石器慧通点云质检、软通动力数据分析与 SQL 调优。">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/styles.css?v=3.1">
+  <link rel="stylesheet" href="css/styles.css?v=3.2">
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳至正文</a>
@@ -50,7 +50,7 @@
             <p class="hero-status"><span class="hero-status-dot" aria-hidden="true"></span><span>28 届硕士 · 可实习 6 个月 · 一周内到岗</span></p>
             <h1 id="hero-name" class="hero-name">于滔</h1>
             <p class="hero-tagline">28 届计算机科学与技术硕士在读</p>
-            <p class="hero-summary">以 C++ 与 Python 为主力，习惯先把问题测清楚再做工程改造：在小模型后训练与置信度放行、类型化执行契约与 C++ McRAPTOR 路由优化、DisplayHDR 示波器程控及 Cocos 确定性双引擎验证中，用可复现实验与差分回归稳住系统。</p>
+            <p class="hero-summary">以 C++ 与 Python 为主力，熟悉 TypeScript 与 Java；做过后端接口、公交路由引擎、大模型需求解析和 Cocos 小游戏，习惯先把问题测清楚再动手优化——从性能剖析、确定性回归到弱端分包，交付可验证的结果。</p>
 
             <div class="intent-block">
               <p class="intent-heading">求职意向（点击查看岗位匹配速览）</p>
@@ -58,7 +58,7 @@
                 <button class="intent-chip" type="button" data-intent="ai" data-tone="accent">AI 应用开发</button>
                 <button class="intent-chip" type="button" data-intent="backend" data-tone="teal">后端与 C++</button>
                 <button class="intent-chip" type="button" data-intent="qa" data-tone="amber">测试开发</button>
-                <button class="intent-chip" type="button" data-intent="game" data-tone="accent">游戏策划与原型</button>
+                <button class="intent-chip" type="button" data-intent="game" data-tone="accent">游戏客户端 / 策划</button>
               </div>
             </div>
 
@@ -78,21 +78,21 @@
 
           <aside id="hero-kpi-panel" class="hero-kpi-panel" aria-label="核心工程成果概览（可点击跳转）">
             <div id="hero-kpi-grid" class="hero-kpi-grid">
-              <a class="hero-kpi-item" href="#proj-small-lm">
-                <div class="metric-val">0.0862→0.0023<span class="metric-unit">错误率</span></div>
-                <div class="metric-label">180 题盲测小模型后训练与改写</div>
+              <a class="hero-kpi-item" href="#proj-transit-cpp">
+                <div class="metric-val">8.6%→0.7%<span class="metric-unit">错误率</span></div>
+                <div class="metric-label">180 题盲测 · 公交需求约束解析</div>
               </a>
               <a class="hero-kpi-item" href="#proj-transit-cpp">
                 <div class="metric-val">281→1.7<span class="metric-unit">ms</span></div>
-                <div class="metric-label">契约驱动 C++ 路由前沿复用延迟</div>
+                <div class="metric-label">高频改条件查询中位延迟</div>
               </a>
               <a class="hero-kpi-item" href="#exp-amlogic">
                 <div class="metric-val">20→3<span class="metric-unit">分钟</span></div>
                 <div class="metric-label">DisplayHDR 示波器程控（偏差 &lt; 8%）</div>
               </a>
               <a class="hero-kpi-item" href="#proj-moyi">
-                <div class="metric-val">218.1<span class="metric-unit">ms</span></div>
-                <div class="metric-label">《墨韵天机》600 帧满载（红线 300ms）</div>
+                <div class="metric-val">2<span class="metric-unit">套玩法</span></div>
+                <div class="metric-label">《墨韵天机》自走棋 + 幸存者割草</div>
               </a>
             </div>
           </aside>
@@ -104,69 +104,37 @@
       <div class="container">
         <div class="section-head">
           <h2 id="projects-heading" class="section-title">核心项目经历</h2>
-          <p class="section-desc">覆盖小模型后训练、C++ 路由与双引擎游戏，点击右侧架构图可查看实验数据。</p>
+          <p class="section-desc">C++ 路由引擎、大模型约束解析、Cocos 小游戏与 Spring Boot 后端，点击右侧架构图可查看实验数据与复盘。</p>
         </div>
         <div id="project-list" class="project-list">
-          <article class="project-item" id="proj-small-lm">
-            <div class="project-main">
-              <div class="entry-head">
-                <div class="entry-title-group">
-                  <span class="project-index">01</span>
-                  <h3 class="entry-title">面向约束解析的小模型后训练与置信度放行系统</h3>
-                </div>
-                <span class="entry-period">2026.11 至 2026.12</span>
-              </div>
-              <p class="entry-role">核心开发 · 离线四通道后果引擎与后训练框架</p>
-              <ul class="entry-bullets">
-                <li><strong class="bullet-lead">决定性字段置信度门控：</strong>基于离线确定性四通道后果引擎，使用 TRL + PEFT 对 Qwen3-1.7B/4B 与 Llama-3.1-8B 做 LoRA（r=16, α=32）微调；180 题人工盲标集将 4B 错误率从 0.0862 降至 0.0066（43 改善、0 恶化），优于整段均值（0.0324）、最弱字段（0.0448）、P(True)（0.4724）与 8 采样语义熵（0.0214）。</li>
-                <li><strong class="bullet-lead">补丁反弹诊断与自然改写：</strong>用 DeepSeek-V4-Pro 与 Qwen3.8-Max 生成 250 条零重合自然改写替换模板，无门控 4B 错误率压至 0.0023（误执行归零），240 题通用集零样本从 0.0553 降至 0.0119。</li>
-                <li><strong class="bullet-lead">方差门控与 Filtered GRPO：</strong>预训练 8 次采样 10% 混合方差门控拦下低方差 1.7B/8B，83 条高方差样本 100 步过滤 GRPO 耗时从 2,238 秒减半至 1,127–1,143 秒；全仓 69 源码模块、211 项 pytest、SHA-256 防泄漏守卫。</li>
-              </ul>
-              <div class="tag-row">
-                <span class="tag">Python</span>
-                <span class="tag">PyTorch</span>
-                <span class="tag">TRL / PEFT</span>
-                <span class="tag">LoRA / GRPO</span>
-                <span class="tag">pytest</span>
-              </div>
-            </div>
-            <div class="project-aside">
-              <div class="project-kpi-mini">
-                <div class="mini-kpi"><span class="mini-kpi-val">0.0862→0.0023</span><span class="mini-kpi-label">180 题盲测错误率</span></div>
-                <div class="mini-kpi"><span class="mini-kpi-val">2,238→1,127s</span><span class="mini-kpi-label">GRPO 训练耗时减半</span></div>
-                <div class="mini-kpi"><span class="mini-kpi-val">211 项</span><span class="mini-kpi-label">pytest 与防泄漏守卫</span></div>
-              </div>
-            </div>
-          </article>
-
           <article class="project-item" id="proj-transit-cpp">
             <div class="project-main">
               <div class="entry-head">
                 <div class="entry-title-group">
-                  <span class="project-index">02</span>
-                  <h3 class="entry-title">基于类型化执行契约的 LLM 公交路径推荐与 C++ 高性能路由系统</h3>
+                  <span class="project-index">01</span>
+                  <h3 class="entry-title">高性能公交多目标路由与大模型约束解析系统</h3>
                 </div>
                 <span class="entry-period">2025.09 至 2026.12</span>
               </div>
-              <p class="entry-role">核心开发 · 硕士研究课题</p>
+              <p class="entry-role">核心开发 · 硕士研究课题（C++ 路由引擎 + 小模型微调）</p>
               <ul class="entry-bullets">
-                <li><strong class="bullet-lead">执行契约与 8 模型评测：</strong>在三城完整路网（20,797 站、139 万+ 连接、2,976 组可行前沿）与 240 通话上横评 8 款主流模型；硬约束 5,345 对受检解与 336 题确认集零违规，故障注入检出极性反转 23.5%（62/264）越界异常。</li>
-                <li><strong class="bullet-lead">C++ 常驻路由与剪枝优化：</strong>适配常驻内存 C++ KIT ULTRA McRAPTOR，初搜从冷启动 11.1–13.6 秒压至 0.31–0.52 秒；可采纳完成界剪枝将扩展标签压至 12.8%、耗时压至 12.5%，72 组 Martins 复核全一致。</li>
-                <li><strong class="bullet-lead">契约驱动前沿复用与并发压测：</strong>864 次单步与 1,296 步三步链零偏差，搜索降 30.4%、中位延迟 281 ms 降至 1.7 ms；3 进程 12 并发 38,880 请求零偏差，吞吐升 1.31–1.53 倍、P95 延迟降 8%–19%。</li>
+                <li><strong class="bullet-lead">C++ 高性能路由引擎：</strong>基于 GTFS 公交时刻表数据（三城 2 万余站点、139 万条班次连接）适配常驻内存的多目标路由算法 McRAPTOR，通过子图剪枝与前沿缓存，把公交路径查询响应从十几秒降到 0.5 秒以内；在高频微调条件的查询中把中位延迟从 281 ms 降到 1.7 ms。</li>
+                <li><strong class="bullet-lead">大模型需求解析与置信度校验：</strong>用 Python + PyTorch 对 Qwen、Llama 等开源小模型做 LoRA 微调，把中文出行需求转成可执行的结构化约束；经确定性逻辑复核与置信度门控，非法执行归零，180 题盲测错误率从 8.6% 降至 0.7%。</li>
+                <li><strong class="bullet-lead">评测与工程质量：</strong>在三城路网与 240 条真实乘客通话上横评 8 款主流大模型，硬约束零违规；设计 211 项 pytest 自动化用例、Ruff / Mypy 静态检查，并用方差门控把 GRPO 训练耗时减半。</li>
               </ul>
               <div class="tag-row">
                 <span class="tag">C++</span>
                 <span class="tag">Python</span>
+                <span class="tag">PyTorch</span>
                 <span class="tag">McRAPTOR</span>
-                <span class="tag">执行契约</span>
-                <span class="tag">GTFS / TOPSIS</span>
+                <span class="tag">GTFS / LoRA</span>
               </div>
             </div>
             <div class="project-aside">
               <div class="project-kpi-mini">
-                <div class="mini-kpi"><span class="mini-kpi-val">281→1.7 ms</span><span class="mini-kpi-label">契约前沿复用延迟</span></div>
-                <div class="mini-kpi"><span class="mini-kpi-val">38,880 次</span><span class="mini-kpi-label">12 并发压测零偏差</span></div>
-                <div class="mini-kpi"><span class="mini-kpi-val">5,345 对</span><span class="mini-kpi-label">受检解硬约束零违规</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">十几秒→0.5s</span><span class="mini-kpi-label">公交路径查询响应</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">281→1.7 ms</span><span class="mini-kpi-label">高频改条件查询延迟</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">8.6%→0.7%</span><span class="mini-kpi-label">180 题盲测错误率</span></div>
               </div>
             </div>
           </article>
@@ -175,44 +143,75 @@
             <div class="project-main">
               <div class="entry-head">
                 <div class="entry-title-group">
-                  <span class="project-index">03</span>
-                  <h3 class="entry-title">《墨韵天机》残局与幸存者双引擎小游戏（Cocos 3.8.8）</h3>
+                  <span class="project-index">02</span>
+                  <h3 class="entry-title">《墨韵天机》自走棋与幸存者割草小游戏（Cocos）</h3>
                 </div>
                 <span class="entry-period">2026.10 至 2026.12</span>
               </div>
-              <p class="entry-role">独立策划与开发 · 微信开发版 v5.0.0（纯单机无内购）</p>
+              <p class="entry-role">独立策划与开发 · 单机微信小游戏（无内购）</p>
               <ul class="entry-bullets">
-                <li><strong class="bullet-lead">双模式玩法与数值求解：</strong>8×7 六边形棋盘 30 关主线残局/11 每日天弈/7 层秘境与「万机潮汐 2.0」幸存者割草（6 主将/7 组超武/25 连杀 Fever 狂潮），独立撰写 13 篇策划/数值/程序文档。</li>
-                <li><strong class="bullet-lead">确定性核、事件溯源与弱端性能门禁：</strong>32 个零引擎纯逻辑核 + 20Hz 固定步长，5 阵盘 3,911 次差分测试零偏差；满载 65 敌 + 7 满级武器连续 600 帧仅 218.1 ms（红线 300 ms）。</li>
-                <li><strong class="bullet-lead">离线多模态资产工业化管线：</strong>脚本化集成 Gemini Lyria 配乐、Nano Banana/Seedream 5.0 Pro 特效、Kokoro-82M/Sherpa-ONNX 合成 28 角色 99 条配音，并校验子集字库 cmap 100% 覆盖。</li>
-                <li><strong class="bullet-lead">跨架构互通与无头构建门禁：</strong>51,607 行代码，主包 1.7 MB / 总包 14.6 MB（红线 3.8 / 28 MiB）；沉淀 267 项单测与 1,536 行 6 视口 Playwright E2E。</li>
+                <li><strong class="bullet-lead">玩法设计：</strong>国风墨家机关题材单机游戏。残局自走棋：在 8×7 棋盘上选将、布阵、搭配灵器，布阵后自动回合战斗，逐关推进剧情与每日挑战，解锁 28 名棋偶、44 件灵器；另内置类《吸血鬼幸存者》的无尽割草：角色自动释放弹幕，武器持续进化，抵御一波波来袭敌人。</li>
+                <li><strong class="bullet-lead">独立开发与引擎迁移：</strong>用 Cocos Creator + TypeScript 把游戏从原生 Canvas 完整重构迁移到 Cocos 引擎，独立负责战斗、UI、存档、分包与微信小游戏发布，约 5 万行代码。</li>
+                <li><strong class="bullet-lead">逻辑与渲染分离：</strong>支持战斗确定性回放、Canvas 与 Cocos 双向存档互通及题目码分享；32 个纯逻辑核 + 20Hz 固定步长，事件溯源重算，3,911 次差分测试零偏差。</li>
+                <li><strong class="bullet-lead">弱端优化与自动化质量：</strong>对象池、视口裁剪、低帧率自动降级、分包按需加载，主包 1.7 MB / 总包 14.6 MB；配套 267 项自动化单测、6 视口端到端回归与自动化构建流水线。</li>
               </ul>
               <div class="tag-row">
+                <span class="tag">Cocos Creator</span>
                 <span class="tag">TypeScript</span>
-                <span class="tag">Cocos 3.8.8</span>
-                <span class="tag">确定性核</span>
-                <span class="tag">多模态资产管线</span>
+                <span class="tag">微信小游戏</span>
+                <span class="tag">对象池优化</span>
                 <span class="tag">Playwright</span>
               </div>
             </div>
             <div class="project-aside">
               <div class="project-kpi-mini">
-                <div class="mini-kpi"><span class="mini-kpi-val">218.1 ms</span><span class="mini-kpi-label">600 帧满载（红线 300）</span></div>
-                <div class="mini-kpi"><span class="mini-kpi-val">3,911 次</span><span class="mini-kpi-label">5 阵盘差分零偏差</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">2 套玩法</span><span class="mini-kpi-label">残局自走棋 + 无尽割草</span></div>
                 <div class="mini-kpi"><span class="mini-kpi-val">1.7 / 14.6 MB</span><span class="mini-kpi-label">主包 / 总包体积</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">267 项</span><span class="mini-kpi-label">自动化单测 + 6 视口回归</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-item" id="proj-springboot">
+            <div class="project-main">
+              <div class="entry-head">
+                <div class="entry-title-group">
+                  <span class="project-index">03</span>
+                  <h3 class="entry-title">基于 Spring Boot 的旅游推荐系统设计与实现</h3>
+                </div>
+                <span class="entry-period">2024.03 至 2024.07</span>
+              </div>
+              <p class="entry-role">独立开发 · 后端架构与推荐策略</p>
+              <ul class="entry-bullets">
+                <li><strong class="bullet-lead">权限隔离与数据建模：</strong>设计游客、普通用户与管理员三级角色体系，在服务端统一实现接口鉴权与用户级数据隔离；梳理景点、收藏分组、行为日志与统计表结构，沉淀行为特征。</li>
+                <li><strong class="bullet-lead">多策略推荐缓解冷启动：</strong>融合协同过滤、内容匹配与多维度热门动态榜单三种策略，改善新用户和低曝光景点的分发效果，整体推荐点击率提升 35%。</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Java</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">RBAC</span>
+                <span class="tag">协同过滤</span>
+              </div>
+            </div>
+            <div class="project-aside">
+              <div class="project-kpi-mini">
+                <div class="mini-kpi"><span class="mini-kpi-val">3 级</span><span class="mini-kpi-label">角色鉴权隔离</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">3 策略</span><span class="mini-kpi-label">推荐冷启动融合</span></div>
+                <div class="mini-kpi"><span class="mini-kpi-val">+35%</span><span class="mini-kpi-label">推荐点击率提升</span></div>
               </div>
             </div>
           </article>
         </div>
 
         <div id="project-compact-wrap">
-          <article class="project-compact" id="proj-springboot">
+          <article class="project-compact" id="proj-voice-drawing">
             <div class="project-compact-main">
               <div class="entry-head">
-                <h3 class="project-compact-title">基于 Spring Boot 的旅游推荐系统设计与实现</h3>
-                <span class="entry-period">2024.03 至 2024.07</span>
+                <h3 class="project-compact-title">AI 语音绘图工具</h3>
+                <span class="entry-period">组长（2 人小团队）</span>
               </div>
-              <p class="project-compact-summary">Java / Spring Boot / MySQL 构建三级角色鉴权与服务端数据隔离，融合协同过滤、内容匹配与热门动态榜单解决冷启动，推荐点击率提升 35%。</p>
+              <p class="project-compact-summary">面向没有鼠标、键盘的使用场景，让用户仅靠语音完成绘图创作；重点处理指令理解与容错、复杂指令拆解执行，以及语音到绘图操作的响应延迟。</p>
             </div>
           </article>
         </div>
@@ -223,7 +222,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="internships-heading" class="section-title">实习经历</h2>
-          <p class="section-desc">覆盖软硬件程控自动化、Android/Linux 显示底层排障、自动驾驶点云质检与 SQL 慢查询调优。</p>
+          <p class="section-desc">覆盖软硬件程控自动化、Android / Linux 显示底层排障、自动驾驶点云质检与 SQL 慢查询调优。</p>
         </div>
         <div id="internship-list" class="internship-list">
           <article class="internship-card" id="exp-amlogic">
@@ -231,25 +230,25 @@
               <h3 class="entry-title">晶晨半导体（amlogic）</h3>
               <span class="entry-period">2026.06 至 2026.09</span>
             </div>
-            <p class="entry-role">软件开发 / 测试开发实习生（SW / FAE SW）</p>
+            <p class="entry-role">软件开发实习生（SW）</p>
             <div class="internship-metrics">
               <span class="metric-pill">耗时 20 → 3 分钟</span>
               <span class="metric-pill">重复偏差 &lt; 8%</span>
               <span class="metric-pill">闭环 27 个显示缺陷</span>
             </div>
             <ul class="entry-bullets">
-              <li><strong class="bullet-lead">自动化框架：</strong>独立开发 DisplayHDR-CTS 面板响应时间自动化测试程序，通过 VISA/SCPI 协议用 C++ 和 Python 程控示波器，将设备连接、Profile 与电压校准、垂直档位、触发和时基配置做成一键流程。</li>
-              <li><strong class="bullet-lead">波形降噪与判定：</strong>设计多次采集、波形对齐再取平均的降噪算法，自动计算 GtG 响应时间、尾部稳定性、过冲和 CSF 指标并输出达标判定，单块面板测试耗时从约 20 分钟压缩至约 3 分钟，重复测试偏差控制在 8% 以内。</li>
-              <li><strong class="bullet-lead">底层排障与闭环：</strong>参与海外 TV 项目 LCD、Pixel、HDR 显示模块功能测试与调试，沿 Android/Linux 框架层追查到驱动层定位根因并回归确认，累计闭环 27 个显示缺陷。</li>
-              <li><strong class="bullet-lead">OSD 与效能工具：</strong>完成显示器 OSD 菜单功能测试，并独立编写 Python/Shell 日志自动分析与代码提交统计脚本，自动筛选并归类异常日志，减少重复性人工工作。</li>
+              <li><strong class="bullet-lead">自动化测试工具：</strong>独立开发 DisplayHDR 自动化测试程序，用 C++ 和 Python 基于 VISA / SCPI 协议程控示波器，把设备连接、Profile 与电压校准、垂直档位、触发和时基配置做成一键流程。</li>
+              <li><strong class="bullet-lead">波形降噪与判定：</strong>设计多次采集、波形对齐再取平均的降噪算法，自动计算 GtG 响应时间、尾部稳定性、过冲与 CSF 指标并输出达标判定；单块面板测试耗时从约 20 分钟压缩至约 3 分钟，重复偏差控制在 8% 以内。</li>
+              <li><strong class="bullet-lead">底层排障与闭环：</strong>参与海外 TV 项目 LCD、Pixel、HDR 显示模块功能测试与调试，沿 Android / Linux 显示框架层追查到驱动层定位根因并回归确认，累计闭环 27 个显示缺陷。</li>
+              <li><strong class="bullet-lead">OSD 与效能工具：</strong>完成显示器 OSD 菜单功能测试，并独立编写 Python / Shell 日志自动分析与代码提交统计脚本，自动筛选并归类异常日志。</li>
             </ul>
             <div class="internship-footer">
               <div class="tag-row">
                 <span class="tag">C++</span>
                 <span class="tag">Python</span>
                 <span class="tag">Shell</span>
-                <span class="tag">VISA/SCPI</span>
-                <span class="tag">Android/Linux</span>
+                <span class="tag">VISA / SCPI</span>
+                <span class="tag">Android / Linux</span>
               </div>
             </div>
           </article>
@@ -257,7 +256,7 @@
           <article class="internship-card" id="exp-neolix">
             <div class="entry-head">
               <h3 class="entry-title">新石器慧通（北京）科技有限公司</h3>
-              <span class="entry-period">2025.06 至 2025.08</span>
+              <span class="entry-period">2025.05 至 2025.08</span>
             </div>
             <p class="entry-role">自动驾驶部门 点云工程师</p>
             <div class="internship-metrics">
@@ -316,15 +315,15 @@
           <p class="section-desc">按 3 组主题切换查看零基线实验图表；悬停、点击或键盘聚焦条目可读取样本量与测试条件。</p>
         </div>
         <div id="viz-tabs" class="viz-tabs" role="tablist" aria-label="量化实验分组">
-          <button class="viz-tab" id="viz-tab-small-lm" type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="viz-grid">小模型后训练与门控</button>
+          <button class="viz-tab" id="viz-tab-small-lm" type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="viz-grid">大模型解析与后训练</button>
           <button class="viz-tab" id="viz-tab-routing-cpp" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="viz-grid">C++ 路由与并发压测</button>
-          <button class="viz-tab" id="viz-tab-hw-game" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="viz-grid">软硬件与游戏门禁</button>
+          <button class="viz-tab" id="viz-tab-hw-game" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="viz-grid">测试工具与游戏优化</button>
         </div>
         <div id="viz-grid" class="viz-grid" role="tabpanel" aria-labelledby="viz-tab-small-lm">
           <article class="viz-card">
             <h3 class="viz-card-title">180 题盲标集错误率对比</h3>
-            <p class="viz-card-sub">Qwen3-4B 微调基线 vs 置信度门控与自然改写（越低越好）</p>
-            <p class="viz-insight">自然改写去模板反弹后无门控错误率压至 0.0023（误执行归零），离群基线 P(True) = 0.4724 独立标注。</p>
+            <p class="viz-card-sub">Qwen3-4B LoRA 微调基线 vs 逐级门控与自然改写（越低越好）</p>
+            <p class="viz-insight">微调基线错误率 0.0862，决定性字段置信度门控压至 0.0066（≈0.7%），自然改写后无门控压至 0.0023（误执行归零）。</p>
           </article>
           <article class="viz-card">
             <h3 class="viz-card-title">Filtered GRPO 训练耗时压降</h3>
@@ -339,15 +338,15 @@
           </div>
           <div class="viz-strip-item" data-tone="teal">
             <span class="viz-strip-val">3,911 <span class="viz-strip-unit">次</span></span>
-            <span class="viz-strip-label">《墨韵天机》5 阵盘事件溯源差分零偏差</span>
+            <span class="viz-strip-label">《墨韵天机》事件溯源差分测试零偏差</span>
           </div>
           <div class="viz-strip-item" data-tone="amber">
             <span class="viz-strip-val">478 <span class="viz-strip-unit">项</span></span>
-            <span class="viz-strip-label">全仓自动化单测（211 pytest + 267 小游戏）</span>
+            <span class="viz-strip-label">全仓自动化单测（211 pytest + 267 游戏）</span>
           </div>
           <div class="viz-strip-item" data-tone="muted">
-            <span class="viz-strip-val">223 / 27 <span class="viz-strip-unit">张/缺陷</span></span>
-            <span class="viz-strip-label">无人车点云交付与海外 TV 框驱层闭环</span>
+            <span class="viz-strip-val">223 / 27 <span class="viz-strip-unit">张 / 缺陷</span></span>
+            <span class="viz-strip-label">无人车点云交付与海外 TV 显示缺陷闭环</span>
           </div>
         </div>
       </div>
@@ -362,38 +361,45 @@
         <div id="skills-grid" class="skills-grid">
           <article class="skill-card">
             <div class="skill-head">
-              <h3 class="skill-title">大模型后训练与评测</h3>
-              <span class="skill-level">核心方向</span>
-            </div>
-            <p class="skill-detail">熟悉 LoRA 微调、Filtered GRPO、方差门控与决定性字段置信度门控，掌握 TRL / PEFT / PyTorch、自然改写数据工程、执行契约校验与跨模型盲标评测。</p>
-          </article>
-          <article class="skill-card">
-            <div class="skill-head">
-              <h3 class="skill-title">开发语言与算法</h3>
+              <h3 class="skill-title">开发语言与算法基础</h3>
               <span class="skill-level">核心主力</span>
             </div>
-            <p class="skill-detail">常用 C/C++ 与 Python，熟悉 TypeScript、Java、SQL 与 Shell；LeetCode 189 题、AcWing 200 题，CCPC 广西省赛银牌、蓝桥杯省一、数学建模省一。</p>
+            <p class="skill-detail">以 C++ 与 Python 为主力，熟悉 TypeScript、Java 与 SQL；能独立完成算法原型、后端服务（Spring Boot）与评测工具。LeetCode 189 题、AcWing 200 题；CCPC 广西省赛银牌、蓝桥杯省一、数学建模省一。</p>
           </article>
           <article class="skill-card">
             <div class="skill-head">
-              <h3 class="skill-title">后端与高性能路由</h3>
+              <h3 class="skill-title">大模型与后训练</h3>
+              <span class="skill-level">研究课题</span>
+            </div>
+            <p class="skill-detail">熟悉 LLM 约束解析、LoRA 微调、GRPO 后训练与置信度门控；掌握 PyTorch、TRL / PEFT，做过 Qwen / Llama 等开源小模型的横评与评测，并用 PyTorch 复现 Transformer。</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-head">
+              <h3 class="skill-title">系统与性能优化</h3>
+              <span class="skill-level">工程技能</span>
+            </div>
+            <p class="skill-detail">熟悉 Linux / Shell / Git / Docker；做过 C++ 常驻服务性能优化与并发压测、确定性仿真内核与对象池优化；具备 SQL 联合索引调优、Android / Linux 跨层排障与示波器程控经验。</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-head">
+              <h3 class="skill-title">后端与数据库</h3>
               <span class="skill-level">项目实战</span>
             </div>
-            <p class="skill-detail">具备 C++ 常驻服务优化、可采纳完成界剪枝、前沿复用与多进程 12 并发压测经验；熟悉 Spring Boot、RBAC 三级隔离、MySQL 联合索引调优、ETL 与 ECharts。</p>
+            <p class="skill-detail">熟悉 Spring Boot 接口开发、RBAC 三级角色鉴权与服务端数据隔离；掌握 MySQL 联合索引慢查询调优、多源数据 ETL 与 ECharts 数据大屏。</p>
           </article>
           <article class="skill-card">
             <div class="skill-head">
-              <h3 class="skill-title">测试开发与质量门禁</h3>
+              <h3 class="skill-title">测试与质量工程</h3>
               <span class="skill-level">工程闭环</span>
             </div>
-            <p class="skill-detail">掌握等价类 / 边界值 / 场景法、差分测试与故障注入，熟练 pytest、Playwright E2E、Ruff &amp; Mypy、SHA-256 防泄漏守卫、VISA/SCPI 示波器程控与 Android/Linux 显示排障。</p>
+            <p class="skill-detail">掌握等价类 / 边界值 / 场景法、差分测试与故障注入；熟练 pytest、Playwright 端到端回归、Ruff / Mypy 静态检查与自动化构建门禁；具备 DisplayHDR 指标判定与点云质检经验。</p>
           </article>
           <article class="skill-card">
             <div class="skill-head">
-              <h3 class="skill-title">游戏研发与多模态管线</h3>
-              <span class="skill-level">拓展方向</span>
+              <h3 class="skill-title">游戏研发与玩法设计</h3>
+              <span class="skill-level">代表作品</span>
             </div>
-            <p class="skill-detail">精通 Cocos Creator 3.8.8 与 TypeScript 工程化，具备 32 零引擎确定性逻辑核、事件溯源重算、对象池优化、数值求解器、离线多模态管线与微信分包门禁经验。</p>
+            <p class="skill-detail">熟悉 Cocos Creator 与 TypeScript 工程化；独立完成残局自走棋与幸存者割草两套玩法、逻辑与渲染分离、对象池与弱端优化、微信小游戏分包发布；具备数值求解与端到端自动化测试经验。</p>
           </article>
         </div>
       </div>
@@ -403,7 +409,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="education-heading" class="section-title">教育与校园经历</h2>
-          <p class="section-desc">本硕均为计算机科学与技术专业，附学科竞赛与计算机科协经历。</p>
+          <p class="section-desc">本硕均为计算机科学与技术专业，附学科竞赛与校园社团经历。</p>
         </div>
         <div id="education-grid" class="education-grid">
           <article class="education-card">
@@ -439,6 +445,14 @@
             <p class="campus-role">主席</p>
             <p class="campus-detail">统筹院级计算机科协日常事务，负责算法竞赛与编程马拉松赛前培训，带队编写技术文档、刷题题解与竞赛指南，协助学院持续推进大一新生编程入门指导与日常技术交流分享实践活动。</p>
           </article>
+          <article class="campus-card">
+            <div class="entry-head">
+              <h3 class="campus-title">记者团</h3>
+              <span class="entry-period"></span>
+            </div>
+            <p class="campus-role">部长</p>
+            <p class="campus-detail">负责 PS、PR、海报制作、学校邮件管理、学院公告维护等新媒体相关工作。</p>
+          </article>
         </div>
 
         <details id="gaming" class="gaming-collapsible">
@@ -471,6 +485,9 @@
           <div class="contact-row">
             <a class="contact-mono" href="https://gitee.com/wanyi-ship/moyuntianji" target="_blank" rel="noopener noreferrer">gitee.com/wanyi-ship/moyuntianji</a>
           </div>
+          <div class="contact-row">
+            <a class="contact-mono" href="https://gitee.com/wanyi-ship/ai-voice-drawing-tool" target="_blank" rel="noopener noreferrer">gitee.com/wanyi-ship/ai-voice-drawing-tool</a>
+          </div>
           <p class="contact-note">公开页面已隐藏手机号与证件照；如需电话沟通，请在邮件中告知。</p>
         </div>
 
@@ -480,7 +497,7 @@
             <a class="share-btn" href="?intent=ai"><span>AI 应用开发</span><span class="share-param">?intent=ai</span></a>
             <a class="share-btn" href="?intent=backend"><span>后端与 C++</span><span class="share-param">?intent=backend</span></a>
             <a class="share-btn" href="?intent=qa"><span>测试开发</span><span class="share-param">?intent=qa</span></a>
-            <a class="share-btn" href="?intent=game"><span>游戏策划与原型</span><span class="share-param">?intent=game</span></a>
+            <a class="share-btn" href="?intent=game"><span>游戏客户端 / 策划</span><span class="share-param">?intent=game</span></a>
           </div>
         </div>
       </div>
@@ -506,8 +523,8 @@
   <button id="btn-back-to-top" class="back-to-top no-print" type="button" aria-label="返回顶部" title="返回顶部"></button>
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="js/resume-data.js?v=3.1" defer></script>
-  <script src="js/charts.js?v=3.1" defer></script>
-  <script src="js/app.js?v=3.1" defer></script>
+  <script src="js/resume-data.js?v=3.2" defer></script>
+  <script src="js/charts.js?v=3.2" defer></script>
+  <script src="js/app.js?v=3.2" defer></script>
 </body>
 </html>

@@ -313,7 +313,7 @@
     });
     svg.appendChild(svgEl("line", { x1: x0, y1: 28, x2: x0, y2: 162, class: "viz-axis-line" }));
 
-    const manualGroup = makeHitRow(38, 48, "人工调机基准：DisplayHDR-CTS 面板测试需逐项手动校准 Profile、触发与时基，单块面板约 20 分钟。", "人工调机约 20 分钟", false);
+    const manualGroup = makeHitRow(38, 48, "人工调机基准：DisplayHDR 面板测试需逐项手动校准 Profile、触发与时基，单块面板约 20 分钟。", "人工调机约 20 分钟", false);
     manualGroup.appendChild(svgEl("text", { x: x0 - 10, y: 67, "text-anchor": "end", class: "viz-label" }, "人工调机"));
     manualGroup.appendChild(svgEl("rect", { x: x0, y: 47, width: axisW, height: 30, rx: 5, class: "viz-bar-muted" }));
     manualGroup.appendChild(svgEl("text", { x: x0 + axisW + 8, y: 67, class: "viz-value" }, "20 分钟"));
@@ -326,7 +326,7 @@
     autoGroup.appendChild(svgEl("text", { x: x0 + autoW + 9, y: 131, class: "viz-value-teal" }, "3 分钟（-85%，偏差 < 8%）"));
     svg.appendChild(autoGroup);
 
-    svg.appendChild(svgEl("text", { x: 10, y: 208, class: "viz-caption" }, "坐标起点 0 分钟 · 晶晨 DisplayHDR-CTS 落地记录 · 缺陷闭环 27 个"));
+    svg.appendChild(svgEl("text", { x: 10, y: 208, class: "viz-caption" }, "坐标起点 0 分钟 · 晶晨 DisplayHDR 落地记录 · 缺陷闭环 27 个"));
     return svg;
   }
 
@@ -354,7 +354,7 @@
         barCls: "viz-bar-amber",
         valCls: "viz-value-amber",
         selected: true,
-        insight: "65 敌 + 7 满级武器连续 600 帧仅 218.1 ms（红线 300 ms，占 72.7%）；内置 420 粒子池 / 65 敌傀池 / 38 FPS 自动降级。"
+        insight: "65 敌 + 7 满级武器连续 600 帧仅 218.1 ms（红线 300 ms，占 72.7%）；内置 420 粒子池、65 敌人对象池、视口裁剪与 38 FPS 自动降级。"
       },
       {
         label: "微信主包",
@@ -362,7 +362,7 @@
         text: "1.7 / 3.8 MiB",
         barCls: "viz-bar-teal",
         valCls: "viz-value-teal",
-        insight: "微信开发版 v5.0.0（51,607 行代码）：实测主包 1.7 MB，远低于无头构建门禁红线 3.8 MiB（余量 55.3%）。"
+        insight: "Cocos 微信小游戏（约 5 万行代码）：实测主包 1.7 MB，远低于无头构建门禁红线 3.8 MiB（余量 55.3%）。"
       },
       {
         label: "微信总包",
@@ -416,9 +416,9 @@
     drawArchNodes(
       svg,
       [
-        { x: 18, y: 20, w: 174, h: 60, title: "1. 四通道后果引擎", sub: "LoRA 微调 1.7B / 4B / 8B", cls: "arch-node" },
-        { x: 228, y: 20, w: 174, h: 60, title: "2. 250 自然改写", sub: "零重合替换模板反弹", cls: "arch-node-accent" },
-        { x: 228, y: 102, w: 174, h: 60, title: "3. 决定性字段门控", sub: "单前向 · 60 题校准", cls: "arch-node-amber" },
+        { x: 18, y: 20, w: 174, h: 60, title: "1. LoRA 微调", sub: "Qwen / Llama 1.7B / 4B / 8B", cls: "arch-node" },
+        { x: 228, y: 20, w: 174, h: 60, title: "2. 250 条自然改写", sub: "零重合替换 · 去模板反弹", cls: "arch-node-accent" },
+        { x: 228, y: 102, w: 174, h: 60, title: "3. 置信度门控", sub: "单前向 · 60 题校准", cls: "arch-node-amber" },
         { x: 18, y: 102, w: 174, h: 60, title: "4. Filtered GRPO", sub: "方差门控 · 耗时减半 -49%", cls: "arch-node-teal" }
       ],
       [
@@ -426,7 +426,7 @@
         "M315 80 L315 102",
         "M228 132 L192 132"
       ],
-      "180 题盲测 0.0862 → 0.0023 · 211 pytest · SHA-256",
+      "180 题盲测 0.0862 → 0.0023 · 211 项 pytest",
       420,
       200
     );
@@ -438,7 +438,7 @@
     drawArchNodes(
       svg,
       [
-        { x: 18, y: 20, w: 174, h: 60, title: "1. 跨度绑定契约", sub: "240 通话 · 8 款模型横评", cls: "arch-node" },
+        { x: 18, y: 20, w: 174, h: 60, title: "1. 类型化执行契约", sub: "240 通话 · 8 款模型横评", cls: "arch-node" },
         { x: 228, y: 20, w: 174, h: 60, title: "2. 5 种权限策略", sub: "谓词充分条件判定", cls: "arch-node-accent" },
         { x: 228, y: 102, w: 174, h: 60, title: "3. 复用 / C++ 路由", sub: "1.7 ms 复用 · 剪枝 12.5%", cls: "arch-node-amber" },
         { x: 18, y: 102, w: 174, h: 60, title: "4. 三城并发压测", sub: "38,880 零偏差 · 1.31–1.53×", cls: "arch-node-teal" }
@@ -456,14 +456,14 @@
   }
 
   function buildMoyiArchSvg() {
-    const svg = makeRoot(420, 200, "墨韵天机双引擎与离线多模态资产管线架构图");
+    const svg = makeRoot(420, 200, "墨韵天机双玩法与确定性战斗架构图");
     drawArchNodes(
       svg,
       [
-        { x: 18, y: 20, w: 174, h: 60, title: "1. 32 纯逻辑核", sub: "事件溯源 · 20Hz 定步长", cls: "arch-node-accent" },
-        { x: 228, y: 20, w: 174, h: 60, title: "2. 双模式玩法求解", sub: "30 主线 · 万机潮汐 2.0", cls: "arch-node" },
-        { x: 228, y: 102, w: 174, h: 60, title: "3. 离线多模态管线", sub: "Lyria / Seedream / Kokoro", cls: "arch-node-amber" },
-        { x: 18, y: 102, w: 174, h: 60, title: "4. 7 分包构建门禁", sub: "主包 1.7 / 总包 14.6 MB", cls: "arch-node-teal" }
+        { x: 18, y: 20, w: 174, h: 60, title: "1. 逻辑与渲染分离", sub: "32 纯逻辑核 · 20Hz 定步长", cls: "arch-node-accent" },
+        { x: 228, y: 20, w: 174, h: 60, title: "2. 双玩法", sub: "残局自走棋 + 幸存者割草", cls: "arch-node" },
+        { x: 228, y: 102, w: 174, h: 60, title: "3. 资源与构建管线", sub: "配乐 / 配音 / 特效 / 字库校验", cls: "arch-node-amber" },
+        { x: 18, y: 102, w: 174, h: 60, title: "4. 弱端优化与分包", sub: "对象池 · 主包 1.7 MB", cls: "arch-node-teal" }
       ],
       [
         "M192 50 L228 50",
